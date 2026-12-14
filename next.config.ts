@@ -46,8 +46,8 @@ const config: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
           { key: "X-Frame-Options", value: "DENY" },
-          // Preview: keep media and the share image out of search too. Remove at launch.
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          // Previews and local builds stay out of search, media included. Production (otl.social) is indexed.
+          ...(process.env.VERCEL_ENV === "production" ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
         ],
       },
     ];

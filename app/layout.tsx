@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
-  // Preview until the domain and launch are set.
-  robots: { index: false, follow: false },
+  // Live on otl.social: production is indexed, previews and local builds stay out of search.
+  robots: process.env.VERCEL_ENV === "production" ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
