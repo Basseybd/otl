@@ -29,4 +29,4 @@ Every pull request into `main` runs them in GitHub Actions (`.github/workflows/e
 - If another PR merged while the tests ran, it comments instead of merging. Click **Update branch** to retest on the new `main`.
 - Only the repo owner's PRs from branches in this repo auto-merge, never forks or bots.
 
-Before launch: set the domain, remove the `robots` noindex in `app/layout.tsx`, and add the OTL Sessions links when the set is up.
+Live at https://otl.social (www redirects to it). Production is indexed; previews and local builds send noindex. Still to add: the OTL Sessions links when the set is up.
