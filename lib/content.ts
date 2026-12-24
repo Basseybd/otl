@@ -6,11 +6,10 @@ export const site = {
   short: "OTL",
   description:
     "Off The L is a Brooklyn party collective. Afrobeats, hip hop, dancehall and global sounds, one stop at a time.",
-  tagline: "A Brooklyn party, one stop off the L.",
   where: "Brooklyn, NY",
   footerLine: "Come with us",
   fine: "Off The L · Brooklyn, NY",
-  shareAlt: "Off The L. A Brooklyn party, one stop off the L. Afrobeats, hip hop, dancehall and global sounds.",
+  shareAlt: "Off The L. Afrobeats, hip hop, dancehall and global sounds.",
   sounds: ["Afrobeats", "Hip hop", "Dancehall", "Global sounds"],
   afterParty: "Catch the next stop",
   instagram: { handle: "@otl_nyc", href: "https://instagram.com/otl_nyc" },

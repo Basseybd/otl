@@ -26,7 +26,6 @@ export default function Page() {
 
         <section className="wrap block feed" aria-labelledby="feed-title">
           <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
             <h2 id="feed-title" className="sign-name">{feed.title}</h2>
           </div>
           <div className="feed-body">
@@ -43,7 +42,6 @@ export default function Page() {
 
         <section className="wrap block" aria-labelledby="past-title">
           <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
             <h2 id="past-title" className="sign-name">{pastTitle}</h2>
             <p className="sign-eta">{pastStops.length} stops<small>Since {firstStop}</small></p>
           </div>
@@ -52,7 +50,6 @@ export default function Page() {
 
         <section className="wrap block" aria-labelledby="line-title">
           <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
             <h2 id="line-title" className="sign-name">{lineTitle}</h2>
           </div>
           <LineMap stops={line} start={nextStop?.start} end={nextStop?.end} />
@@ -60,7 +57,6 @@ export default function Page() {
 
         <section className="wrap block list-block" aria-labelledby="list-title">
           <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
             <h2 id="list-title" className="sign-name">{list.title}</h2>
           </div>
           <div className="sessions">
@@ -98,7 +94,6 @@ function NextBoard({ stop }: { stop: Stop }) {
     <>
       <div className="board">
         <div className="board-row">
-          <span className="bullet" aria-hidden="true">L</span>
           <h2 id="board-title" className="board-dest">OTL Presents: {stop.name}</h2>
           <p className="board-eta">
             {eta}
@@ -150,7 +145,6 @@ function BetweenBoard() {
     <>
       <div className="board">
         <div className="board-row">
-          <span className="bullet" aria-hidden="true">L</span>
           <h2 id="board-title" className="board-dest">{between.title}</h2>
           <p className="board-eta">
             {between.eta}

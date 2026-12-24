@@ -64,14 +64,11 @@ export default function Hero({ children }: { children: ReactNode }) {
           <div className="hero-top">
             <Ticker />
             <div className="wrap hero-bar">
-              <span className="hero-brand">
-                <span className="bullet bullet-sm" aria-hidden="true">L</span>
-                <span>{site.name}</span>
-              </span>
+              <span className="hero-brand">{site.name}</span>
               <span className="hero-where">{site.where}</span>
             </div>
           </div>
-          <h1 className="hero-line">{site.tagline}</h1>
+          <h1 className="sr-only">{site.name}</h1>
           <div className="hero-actions">
             <RsvpLink className="cta" after={site.afterParty}>
               <WaveIcon />
