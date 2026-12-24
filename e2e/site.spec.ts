@@ -75,6 +75,20 @@ test("every past party shows all its photos", async ({ page }) => {
   }
 });
 
+test("the light mode toggle works and is remembered", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.locator(".hero-bar").getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.locator(".hero-bar").getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  expect(errors).toEqual([]);
+});
+
 test("no sideways scroll", async ({ page }) => {
   await page.goto("/");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
