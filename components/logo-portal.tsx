@@ -101,7 +101,7 @@ export default function LogoPortal({ label, field, front, children, scrollLength
       section.style.setProperty("--lp-height", `${H}px`);
       travel = H * length;
       const narrow = W < 640;
-      anchorY = narrow ? 0.4 : 0.45;
+      anchorY = narrow ? 0.4 : 0.42;
       const markH = H * (narrow ? 0.34 : 0.46);
       startScale = Math.min((W * (narrow ? 0.94 : 0.72)) / VB_W, markH / VB_H);
       endScale = target ? Math.max(startScale, Math.hypot(W, H) / (target.radius * 1.2)) : startScale;

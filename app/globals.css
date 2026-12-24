@@ -152,12 +152,12 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .hero-brand { font: 700 14px/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-actions {
   position: absolute; left: var(--gutter); right: var(--gutter);
-  top: calc(var(--lp-mark-bottom, 62%) + 32px);
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  top: calc(var(--lp-mark-bottom, 62%) + 22px);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
-.hero-line { margin: 0 0 8px; color: #7a8295; }
+.hero-line { margin: 0 0 4px; color: #7a8295; }
 .hero-hint {
-  position: absolute; left: 50%; bottom: max(22px, env(safe-area-inset-bottom));
+  position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px;
   font: 400 12px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase;
@@ -166,8 +166,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .hero-hint:hover { color: var(--color-ink); }
 @media (max-height: 640px) { .hero-hint { display: none; } }
 /* Two stacked buttons need the height: short wide screens drop the hint, and a phone on its side puts them in a row. */
-@media (max-height: 740px) and (min-width: 600px) { .hero-hint { display: none; } }
-@media (max-height: 480px) {
+@media (max-height: 740px) and (min-width: 640px) { .hero-hint { display: none; } }
+@media (max-height: 540px) {
   .hero-actions { flex-flow: row wrap; justify-content: center; gap: 10px 14px; top: calc(var(--lp-mark-bottom, 62%) + 10px); }
   .hero-line { flex: 0 0 100%; margin: 0; text-align: center; }
 }
