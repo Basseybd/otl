@@ -69,6 +69,7 @@ export default function Hero({ children }: { children: ReactNode }) {
           </div>
           <h1 className="sr-only">{site.name}</h1>
           <div className="hero-actions">
+            <p className="hero-brand hero-line">{site.fine}</p>
             <RsvpLink className="cta" after={<><TicketIcon />{site.afterParty}</>} afterHref={site.partiful.href}>
               <WaveIcon />
               RSVP to {nextStop?.name}
