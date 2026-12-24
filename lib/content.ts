@@ -158,7 +158,7 @@ export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)
 export const comingStops: { year: string; name: string; when: string }[] = [
   { year: "2027", name: "TBA", when: "Feb" },
   { year: "2027", name: "TBA", when: "Apr" },
-  { year: "2027", name: "TBA", when: "H2" },
+  { year: "2027", name: "TBA", when: "Summer/Fall" },
 ];
 /** What a year tab says before its first party. */
 export const emptyYear = "Dates TBA";
