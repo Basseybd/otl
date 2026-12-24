@@ -162,6 +162,7 @@ export const allGalleries = "https://offthel.pixieset.com/";
 export const list = {
   title: "Get on the list",
   line: "First crack at tickets, free entry drops, and the photos before anyone else. No spam.",
-  href: "https://linktr.ee/otl_nyc",
+  /** Opens the mailing list form on OTL's Linktree. */
+  href: "https://tr.ee/rgp0XKUSMN",
   cta: "Join the list",
 };
