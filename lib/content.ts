@@ -151,7 +151,7 @@ export const pastStops: PastStop[] = [
   },
 ];
 
-export const pastTitle = "Past stops";
+export const pastTitle = "Stops";
 export const photosSoon = "Photos coming soon.";
 /** Year tabs over the past stops. A year with parties always gets a tab; list one here to show it before its first party. */
 export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)), "2026", "2027"])].sort();
