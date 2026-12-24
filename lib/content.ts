@@ -155,6 +155,10 @@ export const pastStops: PastStop[] = [
 ];
 
 export const pastTitle = "Past stops";
+/** Year tabs over the past stops. A year with parties always gets a tab; list one here to show it before its first party. */
+export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)), "2026", "2027"])].sort();
+/** What a year tab says before its first party. */
+export const emptyYear = (year: string) => `No stops in ${year} yet. The first one drops on Instagram.`;
 export const allGalleries = "https://offthel.pixieset.com/";
 
 export const list = {

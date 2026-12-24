@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState, type KeyboardEvent } from "react";
-import type { PastStop } from "@/lib/content";
+import { emptyYear, pastYears, site, type PastStop } from "@/lib/content";
 
 /** "2026-09-27" reads as "9/27". */
 const day = (iso: string) => {
@@ -10,8 +10,33 @@ const day = (iso: string) => {
   return `${Number(m)}/${Number(d)}`;
 };
 
-/** An arrivals board of past parties. Pick a row, the platform shows its photos. */
+/** Past parties by year. Opens on the latest year that has any. */
 export default function PastStops({ stops, cta }: { stops: PastStop[]; cta: string }) {
+  const [year, setYear] = useState(() => stops.map((s) => s.date.slice(0, 4)).sort().at(-1) ?? pastYears[0]);
+  const shown = stops.filter((s) => s.date.startsWith(year));
+  return (
+    <div className="past">
+      <div className="years" role="group" aria-label="Year">
+        {pastYears.map((y) => (
+          <button key={y} type="button" className="year" aria-pressed={y === year} onClick={() => setYear(y)}>
+            {y}
+          </button>
+        ))}
+      </div>
+      {shown.length > 0 ? (
+        <Arrivals key={year} stops={shown} cta={cta} />
+      ) : (
+        <div className="year-empty">
+          <p className="lede">{emptyYear(year)}</p>
+          <a className="cta" href={site.instagram.href} target="_blank" rel="noopener">Follow {site.instagram.handle}</a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** An arrivals board of past parties. Pick a row, the platform shows its photos. */
+function Arrivals({ stops, cta }: { stops: PastStop[]; cta: string }) {
   const [active, setActive] = useState(0);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const stop = stops[active];

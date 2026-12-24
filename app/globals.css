@@ -311,7 +311,23 @@ html[data-entered="true"] .sitebar { transform: none; }
 .lm { margin-top: 12px; }
 
 /* ---------- Past stops: an arrivals board ---------- */
-.arrivals { align-self: stretch; display: grid; gap: clamp(16px, 2.4vw, 28px); }
+.past { align-self: stretch; }
+.years { display: flex; border-bottom: 1px solid var(--color-bezel); margin-bottom: clamp(16px, 2.4vw, 28px); }
+.year {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  min-height: 48px; padding: 0 22px; margin-bottom: -1px; display: inline-flex; align-items: center;
+  border-bottom: 3px solid transparent;
+  font: 400 20px/1 var(--font-mono); letter-spacing: 0.06em; color: #9a9ea8;
+  transition: color 160ms;
+}
+.year:hover { color: var(--color-ink); }
+.year:focus-visible { outline: 2px solid var(--color-led); outline-offset: -2px; }
+.year[aria-pressed="true"] { color: var(--color-led); border-bottom-color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.45); }
+.year-empty {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  background: #0a0a0a; border: 1px solid #2a2a2a; padding: clamp(20px, 3vw, 32px);
+}
+.arrivals { display: grid; gap: clamp(16px, 2.4vw, 28px); }
 @media (min-width: 900px) { .arrivals { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
 .arrivals-list { display: flex; flex-direction: column; background: #0a0a0a; border: 1px solid #2a2a2a; }
 .arrivals-row {
