@@ -50,8 +50,7 @@ export const between = {
 };
 
 export const feed = {
-  title: "Last time on the L",
-  line: "Straight off the dance floor. Tap the clip for the full reel, then come find us on the feed.",
+  title: "Last time at OTL",
   sources: [
     { src: "/media/feed.webm", type: "video/webm" },
     { src: "/media/feed.mp4", type: "video/mp4" },

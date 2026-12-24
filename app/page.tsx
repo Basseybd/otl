@@ -25,7 +25,6 @@ export default function Page() {
           <div className="feed-body">
             <ReelEmbed href={feed.href} handle={site.instagram.handle} sources={feed.sources} poster={feed.poster} label={feed.alt} />
             <div className="feed-copy">
-              <p className="lede">{feed.line}</p>
               <a className="cta" href={site.instagram.href} target="_blank" rel="noopener" aria-label={`${site.instagram.handle.slice(1)} on Instagram`}>
                 <InstagramIcon />
                 {site.instagram.handle.slice(1)}
