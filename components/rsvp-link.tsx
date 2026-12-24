@@ -2,10 +2,10 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { relativeLabel } from "./countdown";
-import { nextStop, site } from "@/lib/content";
+import { nextStop } from "@/lib/content";
 
-/** RSVP until the party ends; after that, or between parties, it points people to the feed for the next stop. */
-export default function RsvpLink({ className, children, after }: { className: string; children: ReactNode; after: ReactNode }) {
+/** RSVP until the party ends; after that, or between parties, it sends people to `afterHref`. */
+export default function RsvpLink({ className, children, after, afterHref }: { className: string; children: ReactNode; after: ReactNode; afterHref: string }) {
   const [over, setOver] = useState(!nextStop);
   useEffect(() => {
     if (!nextStop) return;
@@ -15,7 +15,7 @@ export default function RsvpLink({ className, children, after }: { className: st
     const id = window.setInterval(tick, 60_000);
     return () => window.clearInterval(id);
   }, []);
-  const href = over || !nextStop ? site.instagram.href : nextStop.rsvp;
+  const href = over || !nextStop ? afterHref : nextStop.rsvp;
   return (
     <a className={className} href={href} target="_blank" rel="noopener">
       {over ? after : children}

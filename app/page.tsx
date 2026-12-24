@@ -1,16 +1,10 @@
-import Hero, { WaveIcon } from "@/components/hero";
+import Hero, { TicketIcon, WaveIcon } from "@/components/hero";
 import Countdown from "@/components/countdown";
-import LineMap from "@/components/line-map";
 import Mark from "@/components/mark";
 import ReelEmbed from "@/components/reel-embed";
 import RsvpLink from "@/components/rsvp-link";
-import { between, feed, line, lineTitle, list, nextStop, pastStops, pastTitle, site, type Stop } from "@/lib/content";
+import { between, feed, list, nextStop, pastStops, pastTitle, site, type Stop } from "@/lib/content";
 import PastStops from "@/components/past-stops";
-
-const firstStop = (() => {
-  const [y, m, d] = pastStops[pastStops.length - 1].date.split("-");
-  return `${Number(m)}/${Number(d)}/${y.slice(2)}`;
-})();
 
 export default function Page() {
   return (
@@ -26,16 +20,14 @@ export default function Page() {
 
         <section className="wrap block feed" aria-labelledby="feed-title">
           <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
             <h2 id="feed-title" className="sign-name">{feed.title}</h2>
           </div>
           <div className="feed-body">
             <ReelEmbed href={feed.href} handle={site.instagram.handle} sources={feed.sources} poster={feed.poster} label={feed.alt} />
             <div className="feed-copy">
-              <p className="lede">{feed.line}</p>
-              <a className="cta" href={site.instagram.href} target="_blank" rel="noopener">
+              <a className="cta" href={site.instagram.href} target="_blank" rel="noopener" aria-label={`${site.instagram.handle.slice(1)} on Instagram`}>
                 <InstagramIcon />
-                Follow {site.instagram.handle}
+                {site.instagram.handle.slice(1)}
               </a>
             </div>
           </div>
@@ -43,45 +35,24 @@ export default function Page() {
 
         <section className="wrap block" aria-labelledby="past-title">
           <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
             <h2 id="past-title" className="sign-name">{pastTitle}</h2>
-            <p className="sign-eta">{pastStops.length} stops<small>Since {firstStop}</small></p>
           </div>
           <PastStops stops={pastStops} cta="See all the photos" />
-        </section>
-
-        <section className="wrap block" aria-labelledby="line-title">
-          <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
-            <h2 id="line-title" className="sign-name">{lineTitle}</h2>
-          </div>
-          <LineMap stops={line} start={nextStop?.start} end={nextStop?.end} />
-        </section>
-
-        <section className="wrap block list-block" aria-labelledby="list-title">
-          <div className="sign">
-            <span className="bullet" aria-hidden="true">L</span>
-            <h2 id="list-title" className="sign-name">{list.title}</h2>
-          </div>
-          <div className="sessions">
-            <p className="lede">{list.line}</p>
-            <a className="cta" href={list.href} target="_blank" rel="noopener">
-              <WaveIcon />
-              {list.cta}
-            </a>
-          </div>
         </section>
       </main>
 
       <footer className="wrap footer">
-        <Mark className="footer-mark" />
-        <h2 className="footer-line">{site.footerLine}</h2>
+        <a className="cta cta-ghost" href={list.href} target="_blank" rel="noopener">
+          <WaveIcon />
+          {list.cta}
+        </a>
         <div className="social">
           <a href={site.instagram.href} target="_blank" rel="noopener" aria-label={`Instagram ${site.instagram.handle}`}><InstagramIcon /></a>
           <a href={site.tiktok.href} target="_blank" rel="noopener" aria-label={`TikTok ${site.tiktok.handle}`}><TikTokIcon /></a>
           <a href={site.linktree.href} target="_blank" rel="noopener" aria-label="All OTL links on Linktree"><LinkIcon /></a>
         </div>
-        <p className="fine">{site.fine}</p>
+        <p className="hero-brand footer-brand">{site.name}</p>
+        <p className="hero-brand fine">{site.fine}</p>
       </footer>
     </>
   );
@@ -98,7 +69,6 @@ function NextBoard({ stop }: { stop: Stop }) {
     <>
       <div className="board">
         <div className="board-row">
-          <span className="bullet" aria-hidden="true">L</span>
           <h2 id="board-title" className="board-dest">OTL Presents: {stop.name}</h2>
           <p className="board-eta">
             {eta}
@@ -129,7 +99,7 @@ function NextBoard({ stop }: { stop: Stop }) {
             <div><dt>On the decks</dt><dd>{stop.genres.join(", ")}</dd></div>
           </dl>
           <div className="actions">
-            <RsvpLink className="cta" after={site.afterParty}>
+            <RsvpLink className="cta" after={<><TicketIcon />{site.afterParty}</>} afterHref={site.partiful.href}>
               <WaveIcon />
               Tap in to RSVP
             </RsvpLink>
@@ -150,7 +120,6 @@ function BetweenBoard() {
     <>
       <div className="board">
         <div className="board-row">
-          <span className="bullet" aria-hidden="true">L</span>
           <h2 id="board-title" className="board-dest">{between.title}</h2>
           <p className="board-eta">
             {between.eta}
@@ -161,13 +130,13 @@ function BetweenBoard() {
       </div>
 
       <div className="stop-between">
-        <p className="lede">{between.line}</p>
         <div className="actions">
-          <a className="cta" href={site.instagram.href} target="_blank" rel="noopener">
-            <InstagramIcon />
+          <a className="cta" href={site.partiful.href} target="_blank" rel="noopener">
+            <TicketIcon />
             {site.afterParty}
           </a>
           <a className="cta cta-ghost" href={list.href} target="_blank" rel="noopener">
+            <WaveIcon />
             {list.cta}
           </a>
         </div>
@@ -183,7 +152,7 @@ function SiteBar() {
         <a href="#top" className="sitebar-home" aria-label="Back to top">
           <Mark className="sitebar-mark" title="Off The L, back to top" />
         </a>
-        <RsvpLink className="cta cta-mini" after="Follow">
+        <RsvpLink className="cta cta-mini" after="Follow" afterHref={site.instagram.href}>
           RSVP
         </RsvpLink>
       </div>

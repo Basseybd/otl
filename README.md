@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-- Copy, links and media: `lib/content.ts`. Set the next party in `nextStop` there, or `null` between parties; the countdown, board, ticker, RSVP buttons and line map follow. A party that happened but has no photos yet goes in `photosComing` (it shows on the line only) until it moves into `pastStops`.
+- Copy, links and media: `lib/content.ts`. Set the next party in `nextStop` there, or `null` between parties; the countdown, board, ticker and RSVP buttons follow.
 - Party photos are listed as Pixieset paths in `lib/content.ts`. `npm run build` first runs `scripts/fetch-photos.mjs`, which copies them into `public/media/stops` (1200px WebP, metadata stripped). Anything it cannot fetch stays on its Pixieset URL.
 - The OTL mark: `lib/paths.ts`.
 - The landing dive is adapted from Glyph Portal by Christian Katzmann (MIT); the notice is kept in `components/logo-portal.tsx`.
@@ -19,9 +19,10 @@ For OTL members (and their Claude Code). Read this section first.
 **The look.** The site is the OTL Dispatch newsletter on the web: black ground, MTA station signs, one amber LED accent (`#ffb000`), the cream call button, Archivo, Arimo and Share Tech Mono. Keep new pieces in that language. Change the colors, fonts or the logo dive only if Bassey agrees.
 
 **Common jobs, all in `lib/content.ts`:**
-- **Announce the next party:** fill in `nextStop` (name, start and end with the New York offset, venue, address, sounds, genres, blurb, note, Posh RSVP link, poster). Put the poster in `public/media/` as WebP, 560 and 880 px wide. The board, countdown, ticker, RSVP buttons and line map all follow.
-- **Between parties:** set `nextStop` to `null`. The board reads "Next stop, TBA" and the buttons point to Instagram.
-- **After a party:** add it to `photosComing` so it shows on the line. Once the photos are picked, move it into `pastStops` with five photos from its Pixieset gallery, and add the gallery's folder number to `galleries` in `next.config.ts`.
+- **Announce the next party:** fill in `nextStop` (name, start and end with the New York offset, venue, address, sounds, genres, blurb, note, Posh RSVP link, poster). Put the poster in `public/media/` as WebP, 560 and 880 px wide. The board, countdown, ticker and RSVP buttons all follow.
+- **Between parties:** set `nextStop` to `null`. The board reads "Next stop, TBA" and "Catch the next stop" goes to OTL's Partiful (`site.partiful`).
+- **After a party:** add it to `pastStops` with an empty `photos` list and it shows placeholders. Once the photos are picked, give it five photos from its Pixieset gallery, and add the gallery's folder number to `galleries` in `next.config.ts`.
+- **Rough dates for the year ahead:** edit `comingStops`. Each row shows a name and a month under its year tab.
 - **Copy and links:** everything people read or click is in `lib/content.ts`. Don't hard-code text in components.
 
 **House rules.**

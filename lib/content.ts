@@ -6,13 +6,12 @@ export const site = {
   short: "OTL",
   description:
     "Off The L is a Brooklyn party collective. Afrobeats, hip hop, dancehall and global sounds, one stop at a time.",
-  tagline: "A Brooklyn party, one stop off the L.",
-  where: "Brooklyn, NY",
-  footerLine: "Come with us",
-  fine: "Off The L · Brooklyn, NY",
-  shareAlt: "Off The L. A Brooklyn party, one stop off the L. Afrobeats, hip hop, dancehall and global sounds.",
+  fine: "Come with us",
+  shareAlt: "Off The L. Afrobeats, hip hop, dancehall and global sounds.",
   sounds: ["Afrobeats", "Hip hop", "Dancehall", "Global sounds"],
   afterParty: "Catch the next stop",
+  /** Where "Catch the next stop" goes when no party is on. During one, the button is the RSVP link. */
+  partiful: { href: "https://partiful.com/u/yPV2uhCTzRVcwgRYUdcV" },
   instagram: { handle: "@otl_nyc", href: "https://instagram.com/otl_nyc" },
   tiktok: { handle: "@otl_nyc", href: "https://www.tiktok.com/@otl_nyc" },
   linktree: { handle: "linktr.ee/otl_nyc", href: "https://linktr.ee/otl_nyc" },
@@ -36,8 +35,8 @@ export type Stop = {
 
 /**
  * The next party, or null between parties. Null switches the board, ticker and every
- * RSVP button to "Next stop, TBA" and points people to Instagram. To announce one,
- * fill in a Stop (poster files go in public/media) and the countdown, board and line map follow.
+ * RSVP button to "Next stop, TBA" and points people to Partiful. To announce one,
+ * fill in a Stop (poster files go in public/media) and the countdown and board follow.
  */
 export const nextStop: Stop | null = null;
 
@@ -46,13 +45,11 @@ export const between = {
   title: "Next stop",
   eta: "TBA",
   etaNote: "Announcing soon",
-  line: "The next party drops on Instagram and the list first.",
-  ticker: ["Next stop: TBA", "Brooklyn, NY", "Follow @otl_nyc for the drop"],
+  ticker: ["Next stop: TBA", "otl_nyc"],
 };
 
 export const feed = {
-  title: "Last time on the L",
-  line: "Straight off the dance floor. Tap the clip for the full reel, then come find us on the feed.",
+  title: "Last time at OTL",
   sources: [
     { src: "/media/feed.webm", type: "video/webm" },
     { src: "/media/feed.mp4", type: "video/mp4" },
@@ -67,10 +64,11 @@ export type Photo = { src: string; alt: string; width: number; height: number };
 export type PastStop = {
   slug: string;
   name: string;
-  short: string;
   date: string; // YYYY-MM-DD, New York
   note?: string;
-  gallery: string;
+  /** Leave out until the gallery is public. */
+  gallery?: string;
+  /** Leave empty until the picks are in: the party shows placeholders and "Photos coming soon". */
   photos: Photo[];
 };
 
@@ -81,10 +79,10 @@ const localPhotos = photoManifest as Record<string, string>;
 const px = (path: string) => localPhotos[path] ?? `https://images.pixieset.com/${path}`;
 
 export const pastStops: PastStop[] = [
+  { slug: "full-circle", name: "Full Circle", date: "2026-10-11", photos: [] },
   {
     slug: "sessions-01",
     name: "OTL Sessions vol. 1",
-    short: "Sessions 01",
     date: "2026-09-27",
     note: "Recorded DJ sets, live in the room. The first mix drops soon.",
     gallery: "https://offthel.pixieset.com/otlsessions/",
@@ -99,7 +97,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "pink-frequency",
     name: "Pink Frequency",
-    short: "Pink Frequency",
     date: "2026-08-15",
     note: "The Ivory on Park went off.",
     gallery: "https://offthel.pixieset.com/pinkfrequency/",
@@ -114,7 +111,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "jean-and-tav",
     name: "Jean & Tav's Birthday",
-    short: "Jean & Tav",
     date: "2026-07-25",
     gallery: "https://offthel.pixieset.com/jeanandtavsbirthday/",
     photos: [
@@ -128,7 +124,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "kick-off",
     name: "The Kick Off",
-    short: "Kick Off",
     date: "2026-06-07",
     gallery: "https://offthel.pixieset.com/thekickoff/",
     photos: [
@@ -142,7 +137,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "brit-party",
     name: "Another Brit Party",
-    short: "Brit Party",
     date: "2026-05-02",
     gallery: "https://offthel.pixieset.com/anotherbritparty/",
     photos: [
@@ -155,37 +149,22 @@ export const pastStops: PastStop[] = [
   },
 ];
 
-export const pastTitle = "Past stops";
+export const pastTitle = "Stops";
+export const photosSoon = "Photos coming soon.";
+/** Year tabs over the past stops, newest first. A year with parties always gets a tab; list one here to show it before its first party. */
+export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)), "2026", "2027"])].sort().reverse();
+/** Parties with a rough date and no details yet, listed under their year. Delete a row once its party is in pastStops. */
+export const comingStops: { year: string; name: string; when: string }[] = [
+  { year: "2027", name: "TBA", when: "Feb" },
+  { year: "2027", name: "TBA", when: "Apr" },
+  { year: "2027", name: "TBA", when: "Summer/Fall" },
+];
+/** What a year tab says with no parties and no rough dates. */
+export const emptyYear = "Dates TBA";
 export const allGalleries = "https://offthel.pixieset.com/";
 
 export const list = {
-  title: "Get on the list",
-  line: "First crack at tickets, free entry drops, and the photos before anyone else. No spam.",
-  href: "https://linktr.ee/otl_nyc",
+  /** Opens the mailing list form on OTL's Linktree. */
+  href: "https://tr.ee/rgp0XKUSMN",
   cta: "Join the list",
 };
-
-/** The line so far: every past stop, oldest first, then the next party (if announced) and what comes after. */
-export const lineTitle = "The line so far";
-const md = (iso: string) => {
-  const [, m, d] = iso.split("-");
-  return `${Number(m)}/${Number(d)}`;
-};
-/** Parties that happened but have no photos on the site yet. They show on the line only; move each into pastStops once its gallery picks are in. */
-export const photosComing = [{ short: "Full Circle", date: "2026-10-11" }];
-
-// Read through a cast so this file doesn't narrow nextStop to its current value.
-const upcoming = nextStop as Stop | null;
-export const line = [
-  ...[...pastStops, ...photosComing]
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map((s) => ({ label: s.short, when: md(s.date) })),
-  ...(upcoming
-    ? [{
-        label: upcoming.name,
-        when: new Date(upcoming.start).toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/New_York" }),
-        isNext: true,
-      }]
-    : []),
-  { label: "Next stop", when: "Soon" },
-];
