@@ -69,7 +69,7 @@ export default function Hero({ children }: { children: ReactNode }) {
           </div>
           <h1 className="sr-only">{site.name}</h1>
           <div className="hero-actions">
-            <RsvpLink className="cta" after={site.afterParty}>
+            <RsvpLink className="cta" after={<><TicketIcon />{site.afterParty}</>} afterHref={site.tickets.href}>
               <WaveIcon />
               RSVP to {nextStop?.name}
             </RsvpLink>
@@ -92,6 +92,15 @@ export function WaveIcon() {
       <path d="M7 8.5a6 6 0 0 1 0 7" />
       <path d="M10.5 6a10 10 0 0 1 0 12" />
       <path d="M14 3.5a14 14 0 0 1 0 17" />
+    </svg>
+  );
+}
+
+export function TicketIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 9.5V7a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 7v2.5a2.5 2.5 0 0 0 0 5V17a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17v-2.5a2.5 2.5 0 0 0 0-5Z" />
+      <path d="M14.5 6v2M14.5 11v2M14.5 16v2" />
     </svg>
   );
 }

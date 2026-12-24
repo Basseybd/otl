@@ -72,21 +72,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
   text-transform: uppercase; letter-spacing: 0.005em; color: #fff;
   text-wrap: balance;
 }
-.sign-eta {
-  margin: 0; text-transform: uppercase;
-  font-family: var(--font-mono); color: var(--color-led);
-  font-size: clamp(16px, 0.8rem + 0.6vw, 22px);
-  text-align: right; white-space: nowrap;
-  text-shadow: 0 0 8px rgba(255, 176, 0, 0.45);
-}
-.sign-eta small {
-  display: block; margin-top: 3px;
-  color: #83878f; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-shadow: none;
-}
-@media (max-width: 480px) {
-  .sign { flex-wrap: wrap; }
-  .sign-eta { flex: 1 1 100%; text-align: left; margin-top: 4px; padding-top: 10px; border-top: 1px solid #2a2a2a; }
-}
 
 /* ---------- Buttons: the newsletter's subway call button ---------- */
 .cta {

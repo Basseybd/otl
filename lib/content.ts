@@ -6,10 +6,12 @@ export const site = {
   short: "OTL",
   description:
     "Off The L is a Brooklyn party collective. Afrobeats, hip hop, dancehall and global sounds, one stop at a time.",
-  fine: "Off The L · Come with us",
+  fine: "Come with us",
   shareAlt: "Off The L. Afrobeats, hip hop, dancehall and global sounds.",
   sounds: ["Afrobeats", "Hip hop", "Dancehall", "Global sounds"],
   afterParty: "Catch the next stop",
+  /** Where "Catch the next stop" goes. Placeholder: swap in the real ticket page when it is up. */
+  tickets: { href: "https://linktr.ee/otl_nyc" },
   instagram: { handle: "@otl_nyc", href: "https://instagram.com/otl_nyc" },
   tiktok: { handle: "@otl_nyc", href: "https://www.tiktok.com/@otl_nyc" },
   linktree: { handle: "linktr.ee/otl_nyc", href: "https://linktr.ee/otl_nyc" },
@@ -33,7 +35,7 @@ export type Stop = {
 
 /**
  * The next party, or null between parties. Null switches the board, ticker and every
- * RSVP button to "Next stop, TBA" and points people to Instagram. To announce one,
+ * RSVP button to "Next stop, TBA" and points people to the ticket link. To announce one,
  * fill in a Stop (poster files go in public/media) and the countdown and board follow.
  */
 export const nextStop: Stop | null = null;
