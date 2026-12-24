@@ -153,7 +153,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .hero-actions {
   position: absolute; left: var(--gutter); right: var(--gutter);
   top: calc(var(--lp-mark-bottom, 62%) + 32px);
-  display: flex; justify-content: center;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
 }
 .hero-hint {
   position: absolute; left: 50%; bottom: max(22px, env(safe-area-inset-bottom));
@@ -164,6 +164,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 }
 .hero-hint:hover { color: var(--color-ink); }
 @media (max-height: 640px) { .hero-hint { display: none; } }
+/* Two stacked buttons need the height: short wide screens drop the hint, and a phone on its side puts them in a row. */
+@media (max-height: 740px) and (min-width: 600px) { .hero-hint { display: none; } }
+@media (max-height: 480px) { .hero-actions { flex-direction: row; justify-content: center; } }
 
 /* ---------- Board (where you land) ---------- */
 #board, .block { scroll-margin-top: 76px; }
@@ -240,7 +243,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
   .prints li { scroll-snap-align: start; }
 }
 
-.sessions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; align-self: stretch; }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: clamp(80px, 12vw, 160px); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 2px solid var(--color-hair); text-align: center; }
@@ -248,6 +250,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .social a { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-hair); color: var(--color-ink); transition: border-color 160ms, background-color 160ms; }
 .social a:hover { border-color: #4a4f59; background: #0e1015; }
 .social svg { width: 20px; height: 20px; }
+.footer-cta { margin-top: 24px; }
 .fine { margin: 24px 0 0; color: #7a8295; }
 
 /* ---------- Site bar, after you board ---------- */
@@ -278,10 +281,6 @@ html[data-entered="true"] .sitebar { transform: none; }
 .year:hover { color: var(--color-ink); }
 .year:focus-visible { outline: 2px solid var(--color-led); outline-offset: -2px; }
 .year[aria-pressed="true"] { color: var(--color-led); border-bottom-color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.45); }
-.year-empty {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-  background: #0a0a0a; border: 1px solid #2a2a2a; padding: clamp(20px, 3vw, 32px);
-}
 .year-tba {
   margin: 0; font: 400 clamp(22px, 1rem + 1vw, 30px)/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.6);

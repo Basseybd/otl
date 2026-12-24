@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState, type KeyboardEvent } from "react";
-import { comingStops, emptyYear, pastYears, photosSoon, site, type PastStop } from "@/lib/content";
+import { comingStops, emptyYear, pastYears, photosSoon, type PastStop } from "@/lib/content";
 
 /** "2026-09-27" reads as "9/27". */
 const day = (iso: string) => {
@@ -26,14 +26,10 @@ export default function PastStops({ stops, cta }: { stops: PastStop[]; cta: stri
       </div>
       {shown.length > 0 ? (
         <Arrivals key={year} stops={shown} coming={coming} cta={cta} />
+      ) : coming.length > 0 ? (
+        <Coming stops={coming} />
       ) : (
-        <div className={coming.length > 0 ? "arrivals" : undefined}>
-          <Coming stops={coming} />
-          <div className="year-empty">
-            <p className="year-tba">{emptyYear}</p>
-            <a className="cta" href={site.instagram.href} target="_blank" rel="noopener">Follow {site.instagram.handle}</a>
-          </div>
-        </div>
+        <p className="year-tba">{emptyYear}</p>
       )}
     </div>
   );

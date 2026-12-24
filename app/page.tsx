@@ -39,23 +39,14 @@ export default function Page() {
           </div>
           <PastStops stops={pastStops} cta="See all the photos" />
         </section>
-
-        <section className="wrap block list-block" aria-labelledby="list-title">
-          <div className="sign">
-            <h2 id="list-title" className="sign-name">{list.title}</h2>
-          </div>
-          <div className="sessions">
-            <p className="lede">{list.line}</p>
-            <a className="cta" href={list.href} target="_blank" rel="noopener">
-              <WaveIcon />
-              {list.cta}
-            </a>
-          </div>
-        </section>
       </main>
 
       <footer className="wrap footer">
         <p className="hero-brand">{site.name}</p>
+        <a className="cta footer-cta" href={list.href} target="_blank" rel="noopener">
+          <WaveIcon />
+          {list.cta}
+        </a>
         <div className="social">
           <a href={site.instagram.href} target="_blank" rel="noopener" aria-label={`Instagram ${site.instagram.handle}`}><InstagramIcon /></a>
           <a href={site.tiktok.href} target="_blank" rel="noopener" aria-label={`TikTok ${site.tiktok.handle}`}><TikTokIcon /></a>

@@ -5,7 +5,7 @@ import { relativeLabel } from "./countdown";
 import LogoPortal from "./logo-portal";
 import RsvpLink from "./rsvp-link";
 import HalftoneField from "./halftone-field";
-import { between, feed, nextStop, site, type Stop } from "@/lib/content";
+import { between, feed, list, nextStop, site, type Stop } from "@/lib/content";
 
 const SEP = "      |      ";
 
@@ -73,6 +73,9 @@ export default function Hero({ children }: { children: ReactNode }) {
               <WaveIcon />
               RSVP to {nextStop?.name}
             </RsvpLink>
+            <a className="cta cta-ghost" href={list.href} target="_blank" rel="noopener">
+              {list.cta}
+            </a>
           </div>
           <a className="hero-hint" href="#board">
             Scroll to board
