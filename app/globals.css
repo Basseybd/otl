@@ -163,9 +163,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 
 /* Opening frame */
 .hero-top { position: absolute; inset: 0 0 auto; }
-.hero-bar { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
+.hero-bar { display: flex; padding-top: 18px; }
 .hero-brand { font: 700 14px/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; }
-.hero-where { font: 400 13px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
 .hero-actions {
   position: absolute; left: var(--gutter); right: var(--gutter);
   top: calc(var(--lp-mark-bottom, 62%) + 32px);
@@ -261,7 +260,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 /* ---------- Footer ---------- */
 .footer { margin-top: clamp(80px, 12vw, 160px); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 2px solid var(--color-hair); text-align: center; }
 .footer-mark { display: block; width: clamp(150px, 20vw, 220px); height: auto; margin: 12px auto 0; }
-.footer-line { margin: 22px 0 0; font: 800 clamp(22px, 1rem + 1.2vw, 30px)/1.1 var(--font-display); letter-spacing: -0.015em; color: var(--color-ink); }
 .social { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
 .social a { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-hair); color: var(--color-ink); transition: border-color 160ms, background-color 160ms; }
 .social a:hover { border-color: #4a4f59; background: #0e1015; }
@@ -338,6 +336,7 @@ html[data-entered="true"] .sitebar { transform: none; }
   filter: saturate(0.92) contrast(1.03);
   transition: filter 500ms var(--ease-out-expo), transform 700ms var(--ease-out-expo);
 }
+.arrivals-photo .photo-soon { object-fit: contain; object-position: center; background: #0d0f13; filter: none; }
 .arrivals-photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.35));

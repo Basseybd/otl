@@ -65,7 +65,6 @@ export default function Hero({ children }: { children: ReactNode }) {
             <Ticker />
             <div className="wrap hero-bar">
               <span className="hero-brand">{site.name}</span>
-              <span className="hero-where">{site.where}</span>
             </div>
           </div>
           <h1 className="sr-only">{site.name}</h1>

@@ -6,9 +6,7 @@ export const site = {
   short: "OTL",
   description:
     "Off The L is a Brooklyn party collective. Afrobeats, hip hop, dancehall and global sounds, one stop at a time.",
-  where: "Brooklyn, NY",
-  footerLine: "Come with us",
-  fine: "Off The L · Brooklyn, NY",
+  fine: "Off The L · Come with us",
   shareAlt: "Off The L. Afrobeats, hip hop, dancehall and global sounds.",
   sounds: ["Afrobeats", "Hip hop", "Dancehall", "Global sounds"],
   afterParty: "Catch the next stop",
@@ -46,7 +44,7 @@ export const between = {
   eta: "TBA",
   etaNote: "Announcing soon",
   line: "The next party drops on Instagram and the list first.",
-  ticker: ["Next stop: TBA", "Brooklyn, NY", "Follow @otl_nyc for the drop"],
+  ticker: ["Next stop: TBA", "Follow @otl_nyc for the drop"],
 };
 
 export const feed = {
@@ -68,7 +66,9 @@ export type PastStop = {
   name: string;
   date: string; // YYYY-MM-DD, New York
   note?: string;
-  gallery: string;
+  /** Leave out until the gallery is public. */
+  gallery?: string;
+  /** Leave empty until the picks are in: the party shows placeholders and "Photos coming soon". */
   photos: Photo[];
 };
 
@@ -79,6 +79,7 @@ const localPhotos = photoManifest as Record<string, string>;
 const px = (path: string) => localPhotos[path] ?? `https://images.pixieset.com/${path}`;
 
 export const pastStops: PastStop[] = [
+  { slug: "full-circle", name: "Full Circle", date: "2026-10-11", photos: [] },
   {
     slug: "sessions-01",
     name: "OTL Sessions vol. 1",
@@ -149,6 +150,7 @@ export const pastStops: PastStop[] = [
 ];
 
 export const pastTitle = "Past stops";
+export const photosSoon = "Photos coming soon.";
 /** Year tabs over the past stops. A year with parties always gets a tab; list one here to show it before its first party. */
 export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)), "2026", "2027"])].sort();
 /** What a year tab says before its first party. */

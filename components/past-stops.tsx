@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState, type KeyboardEvent } from "react";
-import { emptyYear, pastYears, site, type PastStop } from "@/lib/content";
+import { emptyYear, pastYears, photosSoon, site, type PastStop } from "@/lib/content";
 
 /** "2026-09-27" reads as "9/27". */
 const day = (iso: string) => {
@@ -37,7 +37,8 @@ export default function PastStops({ stops, cta }: { stops: PastStop[]; cta: stri
 
 /** An arrivals board of past parties. Pick a row, the platform shows its photos. */
 function Arrivals({ stops, cta }: { stops: PastStop[]; cta: string }) {
-  const [active, setActive] = useState(0);
+  // Open on the newest party that has photos, so placeholders are never the first thing people see.
+  const [active, setActive] = useState(() => Math.max(0, stops.findIndex((s) => s.photos.length > 0)));
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const stop = stops[active];
 
@@ -77,7 +78,12 @@ function Arrivals({ stops, cta }: { stops: PastStop[]; cta: string }) {
       </div>
 
       <div className="arrivals-panel" id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${active}`}>
-        <div className="arrivals-photos" data-count={Math.min(stop.photos.length, 5)} key={stop.slug}>
+        <div className="arrivals-photos" data-count={Math.min(stop.photos.length || 5, 5)} key={stop.slug}>
+          {stop.photos.length === 0 && Array.from({ length: 5 }, (_, i) => (
+            <span key={i} className={i === 0 ? "arrivals-photo is-lead" : "arrivals-photo"}>
+              <img className="photo-soon" src="/media/photo-soon.svg" alt="" />
+            </span>
+          ))}
           {stop.photos.slice(0, 5).map((p, i) => (
             <a
               key={p.src}
@@ -93,11 +99,14 @@ function Arrivals({ stops, cta }: { stops: PastStop[]; cta: string }) {
           ))}
         </div>
         <div className="arrivals-foot">
+          {stop.photos.length === 0 && <p className="lede">{photosSoon}</p>}
           {stop.note && <p className="lede">{stop.note}</p>}
-          <a className="cta" href={stop.gallery} target="_blank" rel="noopener">
-            <CameraIcon />
-            {cta}
-          </a>
+          {stop.gallery && (
+            <a className="cta" href={stop.gallery} target="_blank" rel="noopener">
+              <CameraIcon />
+              {cta}
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -63,7 +63,6 @@ export default function Page() {
 
       <footer className="wrap footer">
         <Mark className="footer-mark" />
-        <h2 className="footer-line">{site.footerLine}</h2>
         <div className="social">
           <a href={site.instagram.href} target="_blank" rel="noopener" aria-label={`Instagram ${site.instagram.handle}`}><InstagramIcon /></a>
           <a href={site.tiktok.href} target="_blank" rel="noopener" aria-label={`TikTok ${site.tiktok.handle}`}><TikTokIcon /></a>
