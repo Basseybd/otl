@@ -10,8 +10,8 @@ export const site = {
   shareAlt: "Off The L. Afrobeats, hip hop, dancehall and global sounds.",
   sounds: ["Afrobeats", "Hip hop", "Dancehall", "Global sounds"],
   afterParty: "Catch the next stop",
-  /** Where "Catch the next stop" goes. Placeholder: swap in the real ticket page when it is up. */
-  tickets: { href: "https://linktr.ee/otl_nyc" },
+  /** Where "Catch the next stop" goes when no party is on. During one, the button is the RSVP link. */
+  partiful: { href: "https://partiful.com/u/yPV2uhCTzRVcwgRYUdcV" },
   instagram: { handle: "@otl_nyc", href: "https://instagram.com/otl_nyc" },
   tiktok: { handle: "@otl_nyc", href: "https://www.tiktok.com/@otl_nyc" },
   linktree: { handle: "linktr.ee/otl_nyc", href: "https://linktr.ee/otl_nyc" },
@@ -35,7 +35,7 @@ export type Stop = {
 
 /**
  * The next party, or null between parties. Null switches the board, ticker and every
- * RSVP button to "Next stop, TBA" and points people to the ticket link. To announce one,
+ * RSVP button to "Next stop, TBA" and points people to Partiful. To announce one,
  * fill in a Stop (poster files go in public/media) and the countdown and board follow.
  */
 export const nextStop: Stop | null = null;

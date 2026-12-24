@@ -108,7 +108,7 @@ function NextBoard({ stop }: { stop: Stop }) {
             <div><dt>On the decks</dt><dd>{stop.genres.join(", ")}</dd></div>
           </dl>
           <div className="actions">
-            <RsvpLink className="cta" after={<><TicketIcon />{site.afterParty}</>} afterHref={site.tickets.href}>
+            <RsvpLink className="cta" after={<><TicketIcon />{site.afterParty}</>} afterHref={site.partiful.href}>
               <WaveIcon />
               Tap in to RSVP
             </RsvpLink>
@@ -141,7 +141,7 @@ function BetweenBoard() {
       <div className="stop-between">
         <p className="lede">{between.line}</p>
         <div className="actions">
-          <a className="cta" href={site.tickets.href} target="_blank" rel="noopener">
+          <a className="cta" href={site.partiful.href} target="_blank" rel="noopener">
             <TicketIcon />
             {site.afterParty}
           </a>
