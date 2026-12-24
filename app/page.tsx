@@ -55,7 +55,7 @@ export default function Page() {
       </main>
 
       <footer className="wrap footer">
-        <Mark className="footer-mark" />
+        <p className="hero-brand">{site.name}</p>
         <div className="social">
           <a href={site.instagram.href} target="_blank" rel="noopener" aria-label={`Instagram ${site.instagram.handle}`}><InstagramIcon /></a>
           <a href={site.tiktok.href} target="_blank" rel="noopener" aria-label={`TikTok ${site.tiktok.handle}`}><TikTokIcon /></a>
