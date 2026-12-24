@@ -149,7 +149,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 /* Opening frame */
 .hero-top { position: absolute; inset: 0 0 auto; }
 .hero-bar { display: flex; padding-top: 18px; }
-.hero-brand { font: 700 14px/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; }
+.hero-brand { font: 700 18px/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-actions {
   position: absolute; left: var(--gutter); right: var(--gutter);
   top: calc(var(--lp-mark-bottom, 62%) + 22px);
@@ -278,14 +278,14 @@ html[data-entered="true"] .sitebar { transform: none; }
   all: unset; box-sizing: border-box; cursor: pointer;
   min-height: 48px; padding: 0 22px; margin-bottom: -1px; display: inline-flex; align-items: center;
   border-bottom: 3px solid transparent;
-  font: 400 20px/1 var(--font-mono); letter-spacing: 0.06em; color: #9a9ea8;
+  font: 700 22px/1 var(--font-sign); letter-spacing: 0.06em; color: #9a9ea8;
   transition: color 160ms;
 }
 .year:hover { color: var(--color-ink); }
 .year:focus-visible { outline: 2px solid var(--color-led); outline-offset: -2px; }
 .year[aria-pressed="true"] { color: var(--color-led); border-bottom-color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.45); }
 .year-tba {
-  margin: 0; font: 400 clamp(22px, 1rem + 1vw, 30px)/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
+  margin: 0; font: 700 clamp(24px, 1.1rem + 1vw, 32px)/1 var(--font-sign); letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.6);
 }
 .arrivals { display: grid; gap: clamp(16px, 2.4vw, 28px); }
@@ -309,7 +309,7 @@ html[data-entered="true"] .sitebar { transform: none; }
 .arrivals-row[aria-selected="true"] .arrivals-dot { background: var(--color-led); border-color: var(--color-led); box-shadow: 0 0 10px 1px rgba(255, 176, 0, 0.55); }
 .arrivals-name { font: 700 clamp(20px, 1.1rem + 0.6vw, 25px)/1.15 var(--font-sign); text-transform: uppercase; color: #c9ccd3; }
 .arrivals-row[aria-selected="true"] .arrivals-name { color: #fff; }
-.arrivals-date { font: 400 14px/1 var(--font-mono); letter-spacing: 0.06em; color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.4); white-space: nowrap; }
+.arrivals-date { font: 700 19px/1 var(--font-sign); letter-spacing: 0.06em; color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.4); white-space: nowrap; }
 
 .arrivals-panel { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .arrivals-photos {
