@@ -327,6 +327,10 @@ html[data-entered="true"] .sitebar { transform: none; }
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
   background: #0a0a0a; border: 1px solid #2a2a2a; padding: clamp(20px, 3vw, 32px);
 }
+.year-tba {
+  margin: 0; font: 400 clamp(22px, 1rem + 1vw, 30px)/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.6);
+}
 .arrivals { display: grid; gap: clamp(16px, 2.4vw, 28px); }
 @media (min-width: 900px) { .arrivals { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
 .arrivals-list { display: flex; flex-direction: column; background: #0a0a0a; border: 1px solid #2a2a2a; }

@@ -27,7 +27,7 @@ export default function PastStops({ stops, cta }: { stops: PastStop[]; cta: stri
         <Arrivals key={year} stops={shown} cta={cta} />
       ) : (
         <div className="year-empty">
-          <p className="lede">{emptyYear(year)}</p>
+          <p className="year-tba">{emptyYear}</p>
           <a className="cta" href={site.instagram.href} target="_blank" rel="noopener">Follow {site.instagram.handle}</a>
         </div>
       )}
