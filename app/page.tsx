@@ -61,7 +61,7 @@ export default function Page() {
           <a href={site.tiktok.href} target="_blank" rel="noopener" aria-label={`TikTok ${site.tiktok.handle}`}><TikTokIcon /></a>
           <a href={site.linktree.href} target="_blank" rel="noopener" aria-label="All OTL links on Linktree"><LinkIcon /></a>
         </div>
-        <p className="fine">{site.fine}</p>
+        <p className="hero-brand fine">{site.fine}</p>
       </footer>
     </>
   );
