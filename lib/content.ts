@@ -45,7 +45,6 @@ export const between = {
   title: "Next stop",
   eta: "TBA",
   etaNote: "Announcing soon",
-  line: "The next party drops on Instagram and the list first.",
   ticker: ["Next stop: TBA", "Follow @otl_nyc for the drop"],
 };
 

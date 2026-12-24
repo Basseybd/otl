@@ -130,7 +130,6 @@ function BetweenBoard() {
       </div>
 
       <div className="stop-between">
-        <p className="lede">{between.line}</p>
         <div className="actions">
           <a className="cta" href={site.partiful.href} target="_blank" rel="noopener">
             <TicketIcon />
