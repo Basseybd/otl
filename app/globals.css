@@ -299,6 +299,10 @@ html[data-entered="true"] .sitebar { transform: none; }
 .arrivals-row:hover { background: #101216; }
 .arrivals-row:focus-visible { outline: 2px solid var(--color-led); outline-offset: -2px; }
 .arrivals-row[aria-selected="true"] { background: #131519; }
+.arrivals-list + .arrivals-coming { margin-top: 8px; }
+.arrivals-coming .arrivals-row { cursor: default; }
+.arrivals-coming .arrivals-row:hover { background: none; }
+.arrivals-coming .arrivals-date { text-transform: uppercase; }
 .arrivals-dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--color-rail); background: #000; }
 .arrivals-row[aria-selected="true"] .arrivals-dot { background: var(--color-led); border-color: var(--color-led); box-shadow: 0 0 10px 1px rgba(255, 176, 0, 0.55); }
 .arrivals-name { font: 700 clamp(16px, 0.9rem + 0.5vw, 20px)/1.15 var(--font-sign); text-transform: uppercase; color: #c9ccd3; }

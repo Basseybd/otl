@@ -154,6 +154,12 @@ export const pastTitle = "Stops";
 export const photosSoon = "Photos coming soon.";
 /** Year tabs over the past stops. A year with parties always gets a tab; list one here to show it before its first party. */
 export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)), "2026", "2027"])].sort();
+/** Parties with a rough date and no details yet, listed under their year. Delete a row once its party is in pastStops. */
+export const comingStops: { year: string; name: string; when: string }[] = [
+  { year: "2027", name: "TBA", when: "Feb" },
+  { year: "2027", name: "TBA", when: "Apr" },
+  { year: "2027", name: "TBA", when: "H2" },
+];
 /** What a year tab says before its first party. */
 export const emptyYear = "Dates TBA";
 export const allGalleries = "https://offthel.pixieset.com/";

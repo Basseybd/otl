@@ -22,6 +22,7 @@ For OTL members (and their Claude Code). Read this section first.
 - **Announce the next party:** fill in `nextStop` (name, start and end with the New York offset, venue, address, sounds, genres, blurb, note, Posh RSVP link, poster). Put the poster in `public/media/` as WebP, 560 and 880 px wide. The board, countdown, ticker and RSVP buttons all follow.
 - **Between parties:** set `nextStop` to `null`. The board reads "Next stop, TBA" and "Catch the next stop" goes to OTL's Partiful (`site.partiful`).
 - **After a party:** add it to `pastStops` with an empty `photos` list and it shows placeholders. Once the photos are picked, give it five photos from its Pixieset gallery, and add the gallery's folder number to `galleries` in `next.config.ts`.
+- **Rough dates for the year ahead:** edit `comingStops`. Each row shows a name and a month under its year tab.
 - **Copy and links:** everything people read or click is in `lib/content.ts`. Don't hard-code text in components.
 
 **House rules.**

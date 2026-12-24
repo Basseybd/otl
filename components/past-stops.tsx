@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState, type KeyboardEvent } from "react";
-import { emptyYear, pastYears, photosSoon, site, type PastStop } from "@/lib/content";
+import { comingStops, emptyYear, pastYears, photosSoon, site, type PastStop } from "@/lib/content";
 
 /** "2026-09-27" reads as "9/27". */
 const day = (iso: string) => {
@@ -14,6 +14,7 @@ const day = (iso: string) => {
 export default function PastStops({ stops, cta }: { stops: PastStop[]; cta: string }) {
   const [year, setYear] = useState(() => stops.map((s) => s.date.slice(0, 4)).sort().at(-1) ?? pastYears[0]);
   const shown = stops.filter((s) => s.date.startsWith(year));
+  const coming = comingStops.filter((s) => s.year === year);
   return (
     <div className="past">
       <div className="years" role="group" aria-label="Year">
@@ -24,19 +25,38 @@ export default function PastStops({ stops, cta }: { stops: PastStop[]; cta: stri
         ))}
       </div>
       {shown.length > 0 ? (
-        <Arrivals key={year} stops={shown} cta={cta} />
+        <Arrivals key={year} stops={shown} coming={coming} cta={cta} />
       ) : (
-        <div className="year-empty">
-          <p className="year-tba">{emptyYear}</p>
-          <a className="cta" href={site.instagram.href} target="_blank" rel="noopener">Follow {site.instagram.handle}</a>
+        <div className={coming.length > 0 ? "arrivals" : undefined}>
+          <Coming stops={coming} />
+          <div className="year-empty">
+            <p className="year-tba">{emptyYear}</p>
+            <a className="cta" href={site.instagram.href} target="_blank" rel="noopener">Follow {site.instagram.handle}</a>
+          </div>
         </div>
       )}
     </div>
   );
 }
 
+/** Rows for parties that only have a rough date. Nothing to open yet, so they are plain text. */
+function Coming({ stops }: { stops: typeof comingStops }) {
+  if (stops.length === 0) return null;
+  return (
+    <ul className="arrivals-list arrivals-coming" aria-label="Coming up">
+      {stops.map((s) => (
+        <li key={s.when} className="arrivals-row">
+          <span className="arrivals-dot" aria-hidden="true" />
+          <span className="arrivals-name">{s.name}</span>
+          <span className="arrivals-date">{s.when}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** An arrivals board of past parties. Pick a row, the platform shows its photos. */
-function Arrivals({ stops, cta }: { stops: PastStop[]; cta: string }) {
+function Arrivals({ stops, coming, cta }: { stops: PastStop[]; coming: typeof comingStops; cta: string }) {
   // Open on the newest party that has photos, so placeholders are never the first thing people see.
   const [active, setActive] = useState(() => Math.max(0, stops.findIndex((s) => s.photos.length > 0)));
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -56,25 +76,28 @@ function Arrivals({ stops, cta }: { stops: PastStop[]; cta: string }) {
 
   return (
     <div className="arrivals">
-      <div className="arrivals-list" role="tablist" aria-label="Past parties" aria-orientation="vertical">
-        {stops.map((s, i) => (
-          <button
-            key={s.slug}
-            id={`${uid}-tab-${i}`}
-            role="tab"
-            type="button"
-            aria-selected={i === active}
-            aria-controls={`${uid}-panel`}
-            tabIndex={i === active ? 0 : -1}
-            className="arrivals-row"
-            onClick={() => setActive(i)}
-            onKeyDown={(e) => onKey(e, i)}
-          >
-            <span className="arrivals-dot" aria-hidden="true" />
-            <span className="arrivals-name">{s.name}</span>
-            <span className="arrivals-date">{day(s.date)}</span>
-          </button>
-        ))}
+      <div>
+        <div className="arrivals-list" role="tablist" aria-label="Past parties" aria-orientation="vertical">
+          {stops.map((s, i) => (
+            <button
+              key={s.slug}
+              id={`${uid}-tab-${i}`}
+              role="tab"
+              type="button"
+              aria-selected={i === active}
+              aria-controls={`${uid}-panel`}
+              tabIndex={i === active ? 0 : -1}
+              className="arrivals-row"
+              onClick={() => setActive(i)}
+              onKeyDown={(e) => onKey(e, i)}
+            >
+              <span className="arrivals-dot" aria-hidden="true" />
+              <span className="arrivals-name">{s.name}</span>
+              <span className="arrivals-date">{day(s.date)}</span>
+            </button>
+          ))}
+        </div>
+        <Coming stops={coming} />
       </div>
 
       <div className="arrivals-panel" id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${active}`}>
