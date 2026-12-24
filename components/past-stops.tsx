@@ -4,11 +4,11 @@ import Image from "next/image";
 import { useId, useState, type KeyboardEvent } from "react";
 import type { PastStop } from "@/lib/content";
 
-const day = (iso: string) =>
-  new Date(`${iso}T12:00:00-04:00`)
-    .toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric", timeZone: "America/New_York" })
-    .replace(",", "")
-    .toUpperCase();
+/** "2026-09-27" reads as "9/27". */
+const day = (iso: string) => {
+  const [, m, d] = iso.split("-");
+  return `${Number(m)}/${Number(d)}`;
+};
 
 /** An arrivals board of past parties. Pick a row, the platform shows its photos. */
 export default function PastStops({ stops, cta }: { stops: PastStop[]; cta: string }) {
