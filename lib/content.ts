@@ -45,7 +45,7 @@ export const between = {
   title: "Next stop",
   eta: "TBA",
   etaNote: "Announcing soon",
-  ticker: ["Next stop: TBA", "Follow @otl_nyc for the drop"],
+  ticker: ["Next stop: TBA", "otl_nyc"],
 };
 
 export const feed = {
