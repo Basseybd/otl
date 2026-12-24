@@ -122,29 +122,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
   .ticker-track { animation: none; }
 }
 
-/* ---------- Line map ---------- */
-.lm { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.lm::before {
-  content: ""; position: absolute; top: 9px; height: 3px; background: var(--color-rail);
-  left: calc(100% / var(--stops) / 2); right: calc(100% / var(--stops) / 2);
-}
-.lm-stop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-.lm-dot { width: 20px; height: 20px; border-radius: 50%; background: #111; border: 3px solid var(--color-rail); }
-.lm-dot[data-state="done"] { background: var(--color-rail); }
-.lm-dot[data-state="now"] {
-  background: var(--color-led); border-color: var(--color-led);
-  box-shadow: 0 0 12px 2px rgba(255, 176, 0, 0.6);
-}
-.lm-dot[data-state="next"] { border-style: dashed; background: #000; }
-.lm-label { font: 700 12px/1.25 var(--font-sign); letter-spacing: 0.06em; text-transform: uppercase; color: #a0a4ad; }
-.lm-label[data-state="now"] { color: #fff; }
-.lm-when { display: block; margin-top: 4px; font: 400 12px/1 var(--font-mono); color: var(--color-muted); letter-spacing: 0.06em; }
-@media (max-width: 760px) {
-  .lm { grid-auto-flow: row; grid-auto-rows: auto; gap: 26px; }
-  .lm::before { top: 10px; bottom: 10px; left: 9px; right: auto; width: 3px; height: auto; }
-  .lm-stop { flex-direction: row; text-align: left; gap: 16px; }
-}
-
 /* ---------- Logo portal ---------- */
 .lp { position: relative; isolation: isolate; background: var(--color-ground); }
 .lp > [data-lp-viewport] { position: absolute; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
@@ -281,8 +258,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 
 .sessions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; align-self: stretch; }
 
-.lm { align-self: stretch; margin: 8px 0 0; padding: 0; list-style: none; }
-
 /* ---------- Footer ---------- */
 .footer { margin-top: clamp(80px, 12vw, 160px); padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 2px solid var(--color-hair); text-align: center; }
 .footer-mark { display: block; width: clamp(150px, 20vw, 220px); height: auto; margin: 12px auto 0; }
@@ -307,8 +282,6 @@ html[data-entered="true"] .sitebar { transform: none; }
 .sitebar-mark { width: 72px; height: auto; display: block; }
 .cta-mini { min-height: 46px; padding: 0 16px; font-size: 13px; border-width: 3px; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .sitebar { transition: none; } }
-
-.lm { margin-top: 12px; }
 
 /* ---------- Past stops: an arrivals board ---------- */
 .past { align-self: stretch; }

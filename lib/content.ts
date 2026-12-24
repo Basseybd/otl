@@ -36,7 +36,7 @@ export type Stop = {
 /**
  * The next party, or null between parties. Null switches the board, ticker and every
  * RSVP button to "Next stop, TBA" and points people to Instagram. To announce one,
- * fill in a Stop (poster files go in public/media) and the countdown, board and line map follow.
+ * fill in a Stop (poster files go in public/media) and the countdown and board follow.
  */
 export const nextStop: Stop | null = null;
 
@@ -66,7 +66,6 @@ export type Photo = { src: string; alt: string; width: number; height: number };
 export type PastStop = {
   slug: string;
   name: string;
-  short: string;
   date: string; // YYYY-MM-DD, New York
   note?: string;
   gallery: string;
@@ -83,7 +82,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "sessions-01",
     name: "OTL Sessions vol. 1",
-    short: "Sessions 01",
     date: "2026-09-27",
     note: "Recorded DJ sets, live in the room. The first mix drops soon.",
     gallery: "https://offthel.pixieset.com/otlsessions/",
@@ -98,7 +96,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "pink-frequency",
     name: "Pink Frequency",
-    short: "Pink Frequency",
     date: "2026-08-15",
     note: "The Ivory on Park went off.",
     gallery: "https://offthel.pixieset.com/pinkfrequency/",
@@ -113,7 +110,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "jean-and-tav",
     name: "Jean & Tav's Birthday",
-    short: "Jean & Tav",
     date: "2026-07-25",
     gallery: "https://offthel.pixieset.com/jeanandtavsbirthday/",
     photos: [
@@ -127,7 +123,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "kick-off",
     name: "The Kick Off",
-    short: "Kick Off",
     date: "2026-06-07",
     gallery: "https://offthel.pixieset.com/thekickoff/",
     photos: [
@@ -141,7 +136,6 @@ export const pastStops: PastStop[] = [
   {
     slug: "brit-party",
     name: "Another Brit Party",
-    short: "Brit Party",
     date: "2026-05-02",
     gallery: "https://offthel.pixieset.com/anotherbritparty/",
     photos: [
@@ -167,28 +161,3 @@ export const list = {
   href: "https://linktr.ee/otl_nyc",
   cta: "Join the list",
 };
-
-/** The line so far: every past stop, oldest first, then the next party (if announced) and what comes after. */
-export const lineTitle = "The line so far";
-const md = (iso: string) => {
-  const [, m, d] = iso.split("-");
-  return `${Number(m)}/${Number(d)}`;
-};
-/** Parties that happened but have no photos on the site yet. They show on the line only; move each into pastStops once its gallery picks are in. */
-export const photosComing = [{ short: "Full Circle", date: "2026-10-11" }];
-
-// Read through a cast so this file doesn't narrow nextStop to its current value.
-const upcoming = nextStop as Stop | null;
-export const line = [
-  ...[...pastStops, ...photosComing]
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map((s) => ({ label: s.short, when: md(s.date) })),
-  ...(upcoming
-    ? [{
-        label: upcoming.name,
-        when: new Date(upcoming.start).toLocaleDateString("en-US", { month: "numeric", day: "numeric", timeZone: "America/New_York" }),
-        isNext: true,
-      }]
-    : []),
-  { label: "Next stop", when: "Soon" },
-];

@@ -1,10 +1,9 @@
 import Hero, { WaveIcon } from "@/components/hero";
 import Countdown from "@/components/countdown";
-import LineMap from "@/components/line-map";
 import Mark from "@/components/mark";
 import ReelEmbed from "@/components/reel-embed";
 import RsvpLink from "@/components/rsvp-link";
-import { between, feed, line, lineTitle, list, nextStop, pastStops, pastTitle, site, type Stop } from "@/lib/content";
+import { between, feed, list, nextStop, pastStops, pastTitle, site, type Stop } from "@/lib/content";
 import PastStops from "@/components/past-stops";
 
 const firstStop = (() => {
@@ -46,13 +45,6 @@ export default function Page() {
             <p className="sign-eta">{pastStops.length} stops<small>Since {firstStop}</small></p>
           </div>
           <PastStops stops={pastStops} cta="See all the photos" />
-        </section>
-
-        <section className="wrap block" aria-labelledby="line-title">
-          <div className="sign">
-            <h2 id="line-title" className="sign-name">{lineTitle}</h2>
-          </div>
-          <LineMap stops={line} start={nextStop?.start} end={nextStop?.end} />
         </section>
 
         <section className="wrap block list-block" aria-labelledby="list-title">
