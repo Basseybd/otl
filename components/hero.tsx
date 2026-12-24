@@ -74,6 +74,7 @@ export default function Hero({ children }: { children: ReactNode }) {
               RSVP to {nextStop?.name}
             </RsvpLink>
             <a className="cta cta-ghost" href={list.href} target="_blank" rel="noopener">
+              <WaveIcon />
               {list.cta}
             </a>
           </div>

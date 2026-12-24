@@ -42,8 +42,7 @@ export default function Page() {
       </main>
 
       <footer className="wrap footer">
-        <p className="hero-brand">{site.name}</p>
-        <a className="cta footer-cta" href={list.href} target="_blank" rel="noopener">
+        <a className="cta cta-ghost" href={list.href} target="_blank" rel="noopener">
           <WaveIcon />
           {list.cta}
         </a>
@@ -52,6 +51,7 @@ export default function Page() {
           <a href={site.tiktok.href} target="_blank" rel="noopener" aria-label={`TikTok ${site.tiktok.handle}`}><TikTokIcon /></a>
           <a href={site.linktree.href} target="_blank" rel="noopener" aria-label="All OTL links on Linktree"><LinkIcon /></a>
         </div>
+        <p className="hero-brand footer-brand">{site.name}</p>
         <p className="hero-brand fine">{site.fine}</p>
       </footer>
     </>
@@ -136,6 +136,7 @@ function BetweenBoard() {
             {site.afterParty}
           </a>
           <a className="cta cta-ghost" href={list.href} target="_blank" rel="noopener">
+            <WaveIcon />
             {list.cta}
           </a>
         </div>
