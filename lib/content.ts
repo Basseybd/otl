@@ -79,7 +79,19 @@ const localPhotos = photoManifest as Record<string, string>;
 const px = (path: string) => localPhotos[path] ?? `https://images.pixieset.com/${path}`;
 
 export const pastStops: PastStop[] = [
-  { slug: "full-circle", name: "Full Circle", date: "2026-10-11", photos: [] },
+  {
+    slug: "full-circle",
+    name: "Full Circle",
+    date: "2026-10-11",
+    gallery: "https://offthel.pixieset.com/otlpresentsfullcircle/",
+    photos: [
+      { src: "/media/full-circle-1.webp", alt: "A DJ in headphones behind the red booth at Full Circle.", width: 1200, height: 1800 },
+      { src: "/media/full-circle-2.webp", alt: "A guest in a Modelo cap and patchwork denim jacket smiling at Full Circle.", width: 1200, height: 1800 },
+      { src: "/media/full-circle-3.webp", alt: "Two friends with cocktails at a red table at Full Circle.", width: 1200, height: 1800 },
+      { src: "/media/full-circle-4.webp", alt: "Two friends posing together at Full Circle, one with a small red bag.", width: 1200, height: 1800 },
+      { src: "/media/full-circle-5.webp", alt: "A guest in a shearling collar jacket at Full Circle, a pink retro phone beside them.", width: 1200, height: 1800 },
+    ],
+  },
   {
     slug: "sessions-01",
     name: "OTL Sessions vol. 1",
