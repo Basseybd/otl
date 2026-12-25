@@ -65,7 +65,6 @@ export type PastStop = {
   slug: string;
   name: string;
   date: string; // YYYY-MM-DD, New York
-  note?: string;
   /** Leave out until the gallery is public. */
   gallery?: string;
   /** Leave empty until the picks are in: the party shows placeholders and "Photos coming soon". */
@@ -96,7 +95,6 @@ export const pastStops: PastStop[] = [
     slug: "sessions-01",
     name: "OTL Sessions vol. 1",
     date: "2026-09-27",
-    note: "Recorded DJ sets, live in the room. The first mix drops soon.",
     gallery: "https://offthel.pixieset.com/otlsessions/",
     photos: [
       { src: px("305125321/77e167eded61eb36f2d56433801a1618-xxlarge.JPG"), alt: "A DJ with a chain and curls on the decks at OTL Sessions vol. 1.", width: 1600, height: 2353 },
@@ -110,7 +108,6 @@ export const pastStops: PastStop[] = [
     slug: "pink-frequency",
     name: "Pink Frequency",
     date: "2026-08-15",
-    note: "The Ivory on Park went off.",
     gallery: "https://offthel.pixieset.com/pinkfrequency/",
     photos: [
       { src: px("769986911/142281730cba82d49ec84ce2867a464b-xxlarge.JPG"), alt: "A guest in a flower shirt on the rooftop at Pink Frequency.", width: 1600, height: 2400 },

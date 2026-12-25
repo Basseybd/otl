@@ -119,7 +119,6 @@ function Arrivals({ stops, coming, cta }: { stops: PastStop[]; coming: typeof co
         </div>
         <div className="arrivals-foot">
           {stop.photos.length === 0 && <p className="lede">{photosSoon}</p>}
-          {stop.note && <p className="lede">{stop.note}</p>}
           {stop.gallery && (
             <a className="cta" href={stop.gallery} target="_blank" rel="noopener">
               <CameraIcon />
