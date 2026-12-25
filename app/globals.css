@@ -15,10 +15,10 @@
   --color-cta: #f1ede3;
   --color-cta-ink: #0a0a0a;
 
-  --font-display: "Archivo", "Arimo", Arial, Helvetica, sans-serif;
-  --font-sign: "Arimo", Arial, Helvetica, sans-serif;
+  --font-display: "Anton", "Arial Narrow", Arial, sans-serif;
+  --font-sign: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-body: "Arimo", Arial, Helvetica, sans-serif;
+  --font-body: "Barlow", Arial, Helvetica, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -54,7 +54,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 50; min-height: 44px; display: inline-flex; align-items: center;
   background: var(--color-cta); color: var(--color-cta-ink);
-  padding: 10px 14px; font: 700 13px/1 var(--font-sign);
+  padding: 10px 14px; font: 700 16px/1 var(--font-sign);
 }
 .skip:focus { top: 12px; }
 
@@ -68,7 +68,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 }
 .sign-name {
   flex: 1; margin: 0;
-  font: 700 clamp(21px, 1rem + 1.6vw, 34px)/1.04 var(--font-sign);
+  font: 400 clamp(22px, 1rem + 1.6vw, 34px)/1.2 var(--font-display);
   text-transform: uppercase; letter-spacing: 0.005em; color: #fff;
   text-wrap: balance;
 }
@@ -78,7 +78,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 60px; padding: 0 26px;
   background: linear-gradient(#f8f5ed, #e6e1d5) padding-box; color: var(--color-cta-ink);
-  font: 700 14px/1 var(--font-sign); letter-spacing: 0.06em; text-transform: uppercase;
+  font: 700 18px/1 var(--font-sign); letter-spacing: 0.06em; text-transform: uppercase;
   text-decoration: none; white-space: nowrap;
   /* The border is the dark housing; the ring around it lights amber. */
   border: 4px solid #15171c; border-radius: 16px;
@@ -149,7 +149,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 /* Opening frame */
 .hero-top { position: absolute; inset: 0 0 auto; }
 .hero-bar { display: flex; padding-top: 18px; }
-.hero-brand { font: 700 14px/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; }
+.hero-brand { font: 700 18px/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-actions {
   position: absolute; left: var(--gutter); right: var(--gutter);
   top: calc(var(--lp-mark-bottom, 62%) + 22px);
@@ -182,8 +182,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .board-row { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 20px); }
 .board-dest {
   flex: 1; margin: 0;
-  font: 900 clamp(28px, 1rem + 4.4vw, 76px)/0.95 var(--font-display);
-  text-transform: uppercase; letter-spacing: -0.02em; color: #fff; text-wrap: balance;
+  font: 400 clamp(34px, 1.3rem + 4.6vw, 84px)/1.12 var(--font-display);
+  text-transform: uppercase; color: #fff; text-wrap: balance;
 }
 .board-eta {
   margin: 0; text-align: right; white-space: nowrap;
@@ -206,7 +206,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 .lede { margin: 0; max-width: 46ch; font-size: clamp(17px, 0.95rem + 0.4vw, 21px); line-height: 1.55; color: var(--color-body); }
 .facts { margin: 0; display: grid; border-top: 1px solid var(--color-hair); }
 .facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-hair); }
-.facts dt { font: 700 12px/1.6 var(--font-sign); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+.facts dt { font: 700 15px/1.6 var(--font-sign); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
 .facts dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--color-ink); }
 @media (max-width: 420px) { .facts > div { grid-template-columns: 1fr; gap: 4px; } }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -268,7 +268,7 @@ html[data-entered="true"] .sitebar { transform: none; }
 .sitebar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .sitebar-home { display: inline-flex; min-height: 44px; align-items: center; }
 .sitebar-mark { width: 72px; height: auto; display: block; }
-.cta-mini { min-height: 46px; padding: 0 16px; font-size: 13px; border-width: 3px; border-radius: 12px; }
+.cta-mini { min-height: 46px; padding: 0 16px; font-size: 16px; border-width: 3px; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .sitebar { transition: none; } }
 
 /* ---------- Past stops: an arrivals board ---------- */
@@ -278,14 +278,14 @@ html[data-entered="true"] .sitebar { transform: none; }
   all: unset; box-sizing: border-box; cursor: pointer;
   min-height: 48px; padding: 0 22px; margin-bottom: -1px; display: inline-flex; align-items: center;
   border-bottom: 3px solid transparent;
-  font: 400 20px/1 var(--font-mono); letter-spacing: 0.06em; color: #9a9ea8;
+  font: 700 22px/1 var(--font-sign); letter-spacing: 0.06em; color: #9a9ea8;
   transition: color 160ms;
 }
 .year:hover { color: var(--color-ink); }
 .year:focus-visible { outline: 2px solid var(--color-led); outline-offset: -2px; }
 .year[aria-pressed="true"] { color: var(--color-led); border-bottom-color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.45); }
 .year-tba {
-  margin: 0; font: 400 clamp(22px, 1rem + 1vw, 30px)/1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase;
+  margin: 0; font: 700 clamp(24px, 1.1rem + 1vw, 32px)/1 var(--font-sign); letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.6);
 }
 .arrivals { display: grid; gap: clamp(16px, 2.4vw, 28px); }
@@ -307,9 +307,9 @@ html[data-entered="true"] .sitebar { transform: none; }
 .arrivals-coming .arrivals-date { text-transform: uppercase; }
 .arrivals-dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--color-rail); background: #000; }
 .arrivals-row[aria-selected="true"] .arrivals-dot { background: var(--color-led); border-color: var(--color-led); box-shadow: 0 0 10px 1px rgba(255, 176, 0, 0.55); }
-.arrivals-name { font: 700 clamp(16px, 0.9rem + 0.5vw, 20px)/1.15 var(--font-sign); text-transform: uppercase; color: #c9ccd3; }
+.arrivals-name { font: 700 clamp(20px, 1.1rem + 0.6vw, 25px)/1.15 var(--font-sign); text-transform: uppercase; color: #c9ccd3; }
 .arrivals-row[aria-selected="true"] .arrivals-name { color: #fff; }
-.arrivals-date { font: 400 14px/1 var(--font-mono); letter-spacing: 0.06em; color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.4); white-space: nowrap; }
+.arrivals-date { font: 700 19px/1 var(--font-sign); letter-spacing: 0.06em; color: var(--color-led); text-shadow: 0 0 8px rgba(255, 176, 0, 0.4); white-space: nowrap; }
 
 .arrivals-panel { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
 .arrivals-photos {
@@ -353,7 +353,7 @@ html[data-entered="true"] .sitebar { transform: none; }
 .ig-avatar { width: 36px; height: 36px; border-radius: 50%; background: #000; border: 1px solid #3c3d43; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .ig-avatar svg { width: 24px; height: auto; }
 .ig-who { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
-.ig-name { font: 700 14px/1 var(--font-sign); }
+.ig-name { font: 700 17px/1 var(--font-sign); }
 .ig-handle { font: 400 12px/1 var(--font-mono); color: var(--color-muted); letter-spacing: 0.04em; }
 .ig-glyph { width: 22px; height: 22px; color: var(--color-body); flex: none; }
 .ig-media { position: relative; display: block; aspect-ratio: 1 / 1; background: #111; overflow: hidden; }
@@ -369,7 +369,7 @@ html[data-entered="true"] .sitebar { transform: none; }
 .ig-foot {
   display: flex; align-items: center; justify-content: space-between; padding: 13px 14px;
   border-top: 1px solid var(--color-hair);
-  font: 700 12px/1 var(--font-sign); letter-spacing: 0.1em; text-transform: uppercase;
+  font: 700 15px/1 var(--font-sign); letter-spacing: 0.1em; text-transform: uppercase;
 }
 .ig-foot svg { width: 16px; height: 16px; color: var(--color-led); }
 @media (prefers-reduced-motion: reduce) { .ig-card, .ig-play { transition: none; } }

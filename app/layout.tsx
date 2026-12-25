@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/archivo/latin-800.css";
-import "@fontsource/archivo/latin-900.css";
-import "@fontsource/arimo/latin-400.css";
-import "@fontsource/arimo/latin-700.css";
+import "@fontsource/anton/latin-400.css";
+import "@fontsource/barlow/latin-400.css";
+import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/share-tech-mono/latin-400.css";
 import "./globals.css";
 import { site } from "@/lib/content";

@@ -16,7 +16,7 @@ npm run dev
 
 For OTL members (and their Claude Code). Read this section first.
 
-**The look.** The site is the OTL Dispatch newsletter on the web: black ground, MTA station signs, one amber LED accent (`#ffb000`), the cream call button, Archivo, Arimo and Share Tech Mono. Keep new pieces in that language. Change the colors, fonts or the logo dive only if Bassey agrees.
+**The look.** The site is the OTL Dispatch newsletter on the web: black ground, MTA station signs, one amber LED accent (`#ffb000`), the cream call button, Anton, Barlow Condensed, Barlow and Share Tech Mono. Keep new pieces in that language. Change the colors, fonts or the logo dive only if Bassey agrees.
 
 **Common jobs, all in `lib/content.ts`:**
 - **Announce the next party:** fill in `nextStop` (name, start and end with the New York offset, venue, address, sounds, genres, blurb, note, Posh RSVP link, poster). Put the poster in `public/media/` as WebP, 560 and 880 px wide. The board, countdown, ticker and RSVP buttons all follow.
