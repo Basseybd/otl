@@ -99,14 +99,16 @@ export default function HalftoneField({
       texture.magFilter = THREE.LinearFilter;
       texture.generateMipmaps = false;
 
+      // The theme can recolor the print: --halftone-paper for the dots, --halftone-ink for the rest.
+      const tone = (name: string, fallbackColor: string) => new THREE.Color(getComputedStyle(host).getPropertyValue(name).trim() || fallbackColor);
       const uniforms = {
         uTex: { value: texture },
         uRes: { value: new THREE.Vector2(1, 1) },
         uVid: { value: new THREE.Vector2(480, 384) },
         uCell: { value: 7 },
         uTime: { value: 0 },
-        uPaper: { value: new THREE.Color("#eceef1") },
-        uInk: { value: new THREE.Color("#0a0b0d") },
+        uPaper: { value: tone("--halftone-paper", "#eceef1") },
+        uInk: { value: tone("--halftone-ink", "#0a0b0d") },
       };
       const material = new THREE.ShaderMaterial({
         uniforms,
@@ -194,6 +196,11 @@ export default function HalftoneField({
         draw();
       };
       const onFrame = () => refresh();
+      const onTheme = () => {
+        uniforms.uPaper.value = tone("--halftone-paper", "#eceef1");
+        uniforms.uInk.value = tone("--halftone-ink", "#0a0b0d");
+        draw();
+      };
       const onScroll = () => { if (!raf) draw(); };
       const onLost = (e: Event) => {
         e.preventDefault();
@@ -204,6 +211,7 @@ export default function HalftoneField({
       video.addEventListener("loadeddata", onFrame);
       video.addEventListener("seeked", onFrame);
       window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("otl-theme", onTheme);
       canvas.addEventListener("webglcontextlost", onLost);
       ro.observe(host);
 
@@ -218,6 +226,7 @@ export default function HalftoneField({
           video.removeEventListener("loadeddata", onFrame);
           video.removeEventListener("seeked", onFrame);
           window.removeEventListener("scroll", onScroll);
+          window.removeEventListener("otl-theme", onTheme);
           canvas.removeEventListener("webglcontextlost", onLost);
           texture.dispose();
           material.dispose();

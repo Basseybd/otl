@@ -1,0 +1,73 @@
+/* Light mode: the black-on-cream OTL mark. Cream #f2ece0, black #111111, grey #777777 and
+   the OTL amber: #ffb000 on black, and a deeper orange on cream, where the amber is too pale to read. */
+:root[data-theme="light"] {
+  --color-ground: #f2ece0;
+  --color-raised: #f8f4ea;
+  --color-sign: #111111;
+  --color-hair: #d3ccbe;
+  --color-bezel: #111111;
+  --color-ink: #111111;
+  --color-body: #333230;
+  --color-muted: #5f5d59;
+  --color-rail: #777777;
+  --color-led: #c96800;
+  --amber: #ffb000;
+  --color-cta: #111111;
+  --color-cta-ink: #f2ece0;
+  --halftone-paper: #f2ece0;
+  --halftone-ink: #111111;
+  color-scheme: light;
+  scrollbar-color: #777777 #f2ece0;
+}
+[data-theme="light"] {
+  ::selection { background: #111111; color: #f2ece0; }
+
+  /* Black signs with cream lettering */
+  .sign-name, .board-dest { color: #f2ece0; }
+  .board { background: #111111; border-color: #111111; border-top-color: #777777; }
+  .board-eta { color: var(--amber); }
+  .board-eta small, .board-sub { color: #b5b0a6; }
+  .ticker { background: #111111; border-color: #111111; color: var(--amber); }
+
+  /* Buttons */
+  .cta {
+    background: #111111; color: #f2ece0; border-color: #111111;
+    box-shadow: 0 0 0 1px #111111;
+  }
+  .cta:hover { background: #111111; border-color: #111111; box-shadow: 0 0 0 3px var(--amber); }
+  .cta-ghost { background: #f2ece0; color: #111111; border-color: #f2ece0; box-shadow: 0 0 0 2px #111111; }
+  .cta-ghost:hover { background: #e6dfd0; border-color: #e6dfd0; box-shadow: 0 0 0 2px #111111, 0 0 0 5px var(--amber); }
+
+  /* Opening screen */
+  .halftone, [data-lp-field] { background: #111111; }
+  [data-lp-dim] { background: #f2ece0; }
+  [data-lp-overlay], [data-lp-fallback] path { stroke: #777777; }
+  [data-lp-fallback] path:last-child { fill: #111111; }
+  .hero-line, .fine { color: #5f5d59; }
+
+  /* Sticky bar */
+  .sitebar { background: #f2ece0; border-color: #d3ccbe; }
+  .sitebar-mark g { stroke: #777777; }
+  .sitebar-mark g[transform] > path { fill: #111111; stroke: none; }
+
+  /* Cards, lists and footer */
+  .ig-card, .arrivals-list { background: #f8f4ea; border-color: #cfc8b9; }
+  .ig-card:hover { border-color: #111111; }
+  .year { color: #5f5d59; }
+  .year[aria-pressed="true"] { color: var(--color-led); text-shadow: none; }
+  .arrivals-name { color: #111111; }
+  .arrivals-dot { background: #f2ece0; }
+  .arrivals-date { text-shadow: none; }
+  .arrivals-row:hover { background: #ebe4d6; }
+  .arrivals-row[aria-selected="true"] { background: #111111; }
+  .arrivals-row[aria-selected="true"] .arrivals-name { color: #f2ece0; }
+  .arrivals-row[aria-selected="true"] .arrivals-date { color: var(--amber); }
+  .arrivals-row[aria-selected="true"] .arrivals-dot { background: var(--amber); border-color: var(--amber); }
+  .arrivals-row:focus-visible { outline-color: var(--amber); }
+  .arrivals-coming .arrivals-row:hover { background: none; }
+  .arrivals-photo .photo-soon { content: url("/media/photo-soon-light.svg"); background: #e8e1d3; }
+  .arrivals-photo:has(.photo-soon)::after { content: none; }
+  .social a:hover { background: #111111; border-color: #111111; color: var(--amber); }
+  .year-tba { text-shadow: none; }
+  .poster { border-color: #cfc8b9; }
+}

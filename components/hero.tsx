@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { relativeLabel } from "./countdown";
 import LogoPortal from "./logo-portal";
 import RsvpLink from "./rsvp-link";
+import ThemeToggle from "./theme-toggle";
 import HalftoneField from "./halftone-field";
 import { between, feed, list, nextStop, site, type Stop } from "@/lib/content";
 
@@ -65,6 +66,7 @@ export default function Hero({ children }: { children: ReactNode }) {
             <Ticker />
             <div className="wrap hero-bar">
               <span className="hero-brand">{site.name}</span>
+              <ThemeToggle />
             </div>
           </div>
           <h1 className="sr-only">{site.name}</h1>

@@ -126,7 +126,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 [data-lp-fallback] { position: absolute; left: 50%; top: 44%; width: min(86vw, 680px); transform: translate(-50%, -50%); }
 .lp[data-lp-ready] [data-lp-fallback] { display: none; }
 [data-lp-front] { position: absolute; inset: 0; opacity: var(--lp-front, 1); pointer-events: none; }
-[data-lp-front] a { pointer-events: var(--lp-hit, auto); }
+[data-lp-front] :is(a, button) { pointer-events: var(--lp-hit, auto); }
 [data-lp-front]:focus-within { opacity: 1; }
 [data-lp-content] { position: relative; z-index: 1; }
 .lp[data-lp-motion="on"] [data-lp-content] {
@@ -148,7 +148,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 
 /* Opening frame */
 .hero-top { position: absolute; inset: 0 0 auto; }
-.hero-bar { display: flex; padding-top: 18px; }
+.hero-bar { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; }
 .hero-brand { font: 700 18px/1 var(--font-sign); letter-spacing: 0.14em; text-transform: uppercase; }
 .hero-actions {
   position: absolute; left: var(--gutter); right: var(--gutter);
@@ -266,6 +266,18 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 html[data-entered="true"] .sitebar { transform: none; }
 .sitebar:focus-within { transform: none; }
 .sitebar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.sitebar-actions { display: flex; align-items: center; gap: 8px; }
+/* Shows the mode you would switch to: a sun in the dark, a moon in the light. */
+.theme-toggle {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--color-ink); transition: color 160ms;
+}
+.theme-toggle:hover { color: var(--color-led); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-led); outline-offset: -2px; }
+.theme-toggle svg { width: 22px; height: 22px; }
+.hero-bar .theme-toggle { margin-right: -11px; }
+.theme-moon, [data-theme="light"] .theme-sun { display: none; }
+[data-theme="light"] .theme-moon { display: block; }
 .sitebar-home { display: inline-flex; min-height: 44px; align-items: center; }
 .sitebar-mark { width: 72px; height: auto; display: block; }
 .cta-mini { min-height: 46px; padding: 0 16px; font-size: 16px; border-width: 3px; border-radius: 12px; }

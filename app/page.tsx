@@ -3,6 +3,7 @@ import Countdown from "@/components/countdown";
 import Mark from "@/components/mark";
 import ReelEmbed from "@/components/reel-embed";
 import RsvpLink from "@/components/rsvp-link";
+import ThemeToggle from "@/components/theme-toggle";
 import { between, feed, list, nextStop, pastStops, pastTitle, site, type Stop } from "@/lib/content";
 import PastStops from "@/components/past-stops";
 
@@ -152,9 +153,12 @@ function SiteBar() {
         <a href="#top" className="sitebar-home" aria-label="Back to top">
           <Mark className="sitebar-mark" title="Off The L, back to top" />
         </a>
-        <RsvpLink className="cta cta-mini" after="Follow" afterHref={site.instagram.href}>
-          RSVP
-        </RsvpLink>
+        <div className="sitebar-actions">
+          <ThemeToggle />
+          <RsvpLink className="cta cta-mini" after="Follow" afterHref={site.instagram.href}>
+            RSVP
+          </RsvpLink>
+        </div>
       </div>
     </header>
   );

@@ -4,6 +4,7 @@ import "@fontsource/barlow/latin-400.css";
 import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource/share-tech-mono/latin-400.css";
 import "./globals.css";
+import "./light.css";
 import { site } from "@/lib/content";
 
 const base = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -27,16 +28,22 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#000000",
-  colorScheme: "dark",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
+// Dark unless this browser picked light. Runs before the first paint so the page never flashes the other mode.
+const savedTheme = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: savedTheme }} />
+        {children}
+      </body>
     </html>
   );
 }
