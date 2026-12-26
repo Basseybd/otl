@@ -53,6 +53,7 @@
   /* Cards, lists and footer */
   .ig-card, .arrivals-list { background: #f8f4ea; border-color: #cfc8b9; }
   .ig-card:hover { border-color: #111111; }
+  .ig-avatar { background: #f2ece0; border-color: #111111; color: #111111; }
   .year { color: #5f5d59; }
   .year[aria-pressed="true"] { color: var(--color-led); text-shadow: none; }
   .arrivals-name { color: #111111; }

@@ -11,26 +11,28 @@ import { MARK_FILL, MARK_SKEW } from "@/lib/paths";
 export default function ReelEmbed({
   href,
   handle,
+  name,
   sources,
   poster,
   label,
 }: {
   href: string;
   handle: string;
+  name: string;
   sources: { src: string; type: string }[];
   poster: string;
   label: string;
 }) {
   return (
-    <a className="ig-card" href={href} target="_blank" rel="noopener" aria-label={`Watch the full reel from ${handle} on Instagram`}>
+    <a className="ig-card" href={href} target="_blank" rel="noopener" aria-label={`${name}. Opens ${handle} on Instagram`}>
       <span className="ig-head">
         <span className="ig-avatar" aria-hidden="true">
-          <svg viewBox="20 12 230 110">
-            <path d={MARK_FILL} transform={`matrix(${MARK_SKEW.a} ${MARK_SKEW.b} ${MARK_SKEW.c} ${MARK_SKEW.d} ${MARK_SKEW.e} ${MARK_SKEW.f})`} fill="#fff" fillRule="evenodd" />
+          <svg viewBox="6 15 239 104">
+            <path d={MARK_FILL} transform={`matrix(${MARK_SKEW.a} ${MARK_SKEW.b} ${MARK_SKEW.c} ${MARK_SKEW.d} ${MARK_SKEW.e} ${MARK_SKEW.f})`} fill="currentColor" fillRule="evenodd" />
           </svg>
         </span>
         <span className="ig-who">
-          <span className="ig-name">Off The L</span>
+          <span className="ig-name">OTL</span>
           <span className="ig-handle">{handle}</span>
         </span>
         <svg className="ig-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -46,7 +48,7 @@ export default function ReelEmbed({
         </span>
       </span>
       <span className="ig-foot">
-        <span>Watch the full reel</span>
+        <span>{name}</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 11 11 5M6 5h5v5" />
         </svg>
