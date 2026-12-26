@@ -48,6 +48,7 @@ export const between = {
   ticker: ["Next stop: TBA", "otl_nyc"],
 };
 
+/** The title, and the loop behind the opening logo. */
 export const feed = {
   title: "Last time at OTL",
   sources: [
@@ -55,9 +56,39 @@ export const feed = {
     { src: "/media/feed.mp4", type: "video/mp4" },
   ],
   poster: "/media/feed-poster.webp",
-  href: "https://www.instagram.com/p/DcXCl5lJLpB/",
-  alt: "Clips from the dance floor at an OTL party.",
 };
+
+/** The cards under "Last time at OTL". Short silent loops, cropped 4:5; four fill the row. Give a card its own post link once it is up. */
+export const clips = [
+  {
+    name: "Pink Frequency",
+    src: "/media/clip-pink-frequency.mp4",
+    poster: "/media/clip-pink-frequency-poster.webp",
+    href: "https://www.instagram.com/otl_nyc/reel/DcXCl5lJLpB/",
+    alt: "Camcorder clips of guests dancing on the rooftop at Pink Frequency.",
+  },
+  {
+    name: "J Surena, OTL Sessions vol. 1",
+    src: "/media/clip-j-surena.mp4",
+    poster: "/media/clip-j-surena-poster.webp",
+    href: "https://www.instagram.com/otl_nyc/reel/DglF8ntRltW/",
+    alt: "J Surena mixing at OTL Sessions vol. 1.",
+  },
+  {
+    name: "Killa*, OTL Sessions vol. 1",
+    src: "/media/clip-killa.mp4",
+    poster: "/media/clip-killa-poster.webp",
+    href: site.instagram.href,
+    alt: "Killa* on the decks at OTL Sessions vol. 1 with friends behind.",
+  },
+  {
+    name: "Yimmz, OTL Sessions vol. 1",
+    src: "/media/clip-yimmz.mp4",
+    poster: "/media/clip-yimmz-poster.webp",
+    href: "https://www.instagram.com/otl_nyc/reel/Dg5dLdQxiC6/",
+    alt: "Yimmz on the decks at OTL Sessions vol. 1 with the crowd behind.",
+  },
+];
 
 /** Past parties. Photos come from Bassey's picks on OTL's Pixieset (shared selections), at 1600px through Next's image optimizer. Five frames per party. */
 export type Photo = { src: string; alt: string; width: number; height: number };
@@ -161,7 +192,7 @@ export const pastStops: PastStop[] = [
 export const pastTitle = "Stops";
 export const photosSoon = "Photos coming soon.";
 /** Year tabs over the past stops, newest first. A year with parties always gets a tab; list one here to show it before its first party. */
-export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)), "2026", "2027"])].sort().reverse();
+export const pastYears = [...new Set([...pastStops.map((s) => s.date.slice(0, 4)), "2026", "2027"])].sort();
 /** Parties with a rough date and no details yet, listed under their year. Delete a row once its party is in pastStops. */
 export const comingStops: { year: string; name: string; when: string }[] = [
   { year: "2027", name: "TBA", when: "Feb" },

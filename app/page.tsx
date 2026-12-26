@@ -4,7 +4,7 @@ import Mark from "@/components/mark";
 import ReelEmbed from "@/components/reel-embed";
 import RsvpLink from "@/components/rsvp-link";
 import ThemeToggle from "@/components/theme-toggle";
-import { between, feed, list, nextStop, pastStops, pastTitle, site, type Stop } from "@/lib/content";
+import { between, clips, feed, list, nextStop, pastStops, pastTitle, site, type Stop } from "@/lib/content";
 import PastStops from "@/components/past-stops";
 
 export default function Page() {
@@ -24,7 +24,11 @@ export default function Page() {
             <h2 id="feed-title" className="sign-name">{feed.title}</h2>
           </div>
           <div className="feed-body">
-            <ReelEmbed href={feed.href} handle={site.instagram.handle} sources={feed.sources} poster={feed.poster} label={feed.alt} />
+            <div className="ig-row">
+              {clips.map((c) => (
+                <ReelEmbed key={c.src} href={c.href} handle={site.instagram.handle} name={c.name} sources={[{ src: c.src, type: "video/mp4" }]} poster={c.poster} label={c.alt} />
+              ))}
+            </div>
             <div className="feed-copy">
               <a className="cta" href={site.instagram.href} target="_blank" rel="noopener" aria-label={`${site.instagram.handle.slice(1)} on Instagram`}>
                 <InstagramIcon />
