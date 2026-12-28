@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Muted loop that plays only on screen, and never for reduced motion. */
+/** Muted loop that downloads and plays only once it is on screen, and never for reduced motion. */
 export default function AutoVideo({ sources, poster, label }: { sources: { src: string; type: string }[]; poster: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function AutoVideo({ sources, poster, label }: { sources: { src: 
     };
   }, []);
   return (
-    <video ref={ref} poster={poster} muted loop playsInline preload="metadata" aria-label={label}>
+    <video ref={ref} poster={poster} muted loop playsInline preload="none" aria-label={label}>
       {sources.map((s) => (
         <source key={s.src} src={s.src} type={s.type} />
       ))}

@@ -2,10 +2,21 @@
 
 import { useEffect, useRef, type MutableRefObject } from "react";
 
+/** Resolves a moment after the page has loaded, once the browser has a quiet spell. */
+const settled = () => new Promise<void>((resolve) => {
+  const wait = () => window.setTimeout(() => {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout: 1000 });
+    else resolve();
+  }, 1000);
+  if (document.readyState === "complete") wait();
+  else window.addEventListener("load", wait, { once: true });
+});
+
 /**
  * Party footage redrawn as a silver halftone, like the Full Circle poster.
  * Three.js renders one full-screen quad; the dots open up a little as the camera dives.
  * Tiers: WebGL halftone, then the graded clip, then the graded poster frame.
+ * Phones paint the page first, on a still dot screen, and start this a moment after it has loaded.
  * Reduced motion holds one bright frame. Everything pauses offscreen and in hidden tabs.
  */
 export default function HalftoneField({
@@ -27,6 +38,7 @@ export default function HalftoneField({
     const STILL_AT = 1.9; // a bright frame: the pink shirt on the checkered floor
     let disposed = false;
     let visible = false;
+    let started = !window.matchMedia("(max-width: 640px)").matches;
     let gl: { start: () => void; stop: () => void; dispose: () => void; refresh: () => void } | null = null;
 
     // ---- Video playback, shared by every tier ----
@@ -38,7 +50,7 @@ export default function HalftoneField({
     };
     const sync = () => {
       if (disposed) return;
-      const run = visible && !document.hidden && !motion.matches;
+      const run = started && visible && !document.hidden && !motion.matches;
       if (motion.matches) holdStill();
       else if (run) video.play().catch(() => {});
       else video.pause();
@@ -74,6 +86,12 @@ export default function HalftoneField({
 
     // ---- WebGL tier ----
     (async () => {
+      if (!started) {
+        await settled();
+        if (disposed) return;
+        started = true;
+        sync();
+      }
       if (host.dataset.mode === "poster") return;
       let THREE: typeof import("three");
       try {
