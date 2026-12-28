@@ -139,6 +139,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 /* Halftone field. Until the first frame draws, the window holds the halftone's ink color, so the
    mark reads as its outline on black, then the footage fades in. Paper here flashed a white logo. */
 .halftone { position: absolute; inset: 0; background: #0a0b0d; overflow: hidden; }
+/* Phones start the footage a moment later, so the still dot screen holds its place. */
+@media (max-width: 640px) { .halftone[data-mode="init"] { background: #0a0b0d url("/media/halftone-dots.svg"); } }
 .halftone canvas, .halftone video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 700ms var(--ease-out-expo); }
 .halftone video { object-fit: cover; opacity: 0; }
 .halftone canvas { opacity: 0; }
