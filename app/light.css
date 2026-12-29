@@ -16,7 +16,6 @@
   --color-cta-ink: #f2ece0;
   --halftone-paper: #f2ece0;
   --halftone-ink: #111111;
-  --still-paper: #e2d6be;
   color-scheme: light;
   scrollbar-color: #777777 #f2ece0;
 }
@@ -40,8 +39,7 @@
   .cta-ghost:hover { background: #e6dfd0; border-color: #e6dfd0; box-shadow: 0 0 0 2px #111111, 0 0 0 5px var(--amber); }
 
   /* Opening screen */
-  [data-lp-field] { background-color: #111111; }
-  .halftone { background-color: #020202; } /* the ink as the canvas draws it */
+  .halftone, [data-lp-field] { background: #111111; }
   [data-lp-dim] { background: #f2ece0; }
   [data-lp-overlay], [data-lp-fallback] path { stroke: #777777; }
   [data-lp-fallback] path:last-child { fill: #111111; }
