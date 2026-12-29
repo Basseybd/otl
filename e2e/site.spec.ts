@@ -34,7 +34,7 @@ test("loads with no errors and the security headers", async ({ page }) => {
 
 test("the footage replaces the loading state", async ({ page }) => {
   await page.goto("/");
-  // init is the plain loading color; gl is the halftone and video its fallback.
+  // init is the plain loading color, or a still of the footage on phones; gl is the halftone and video its fallback.
   await expect(page.locator(".halftone")).toHaveAttribute("data-mode", /^(gl|video)$/);
 });
 

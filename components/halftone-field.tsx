@@ -16,7 +16,7 @@ const settled = () => new Promise<void>((resolve) => {
  * Party footage redrawn as a silver halftone, like the Full Circle poster.
  * Three.js renders one full-screen quad; the dots open up a little as the camera dives.
  * Tiers: WebGL halftone, then the graded clip, then the graded poster frame.
- * Phones paint the page first, on a still dot screen, and start this a moment after it has loaded.
+ * Phones paint the page first, on a still of the footage, and start this from that frame a moment after it has loaded.
  * Reduced motion holds one bright frame. Everything pauses offscreen and in hidden tabs.
  */
 export default function HalftoneField({
@@ -35,7 +35,7 @@ export default function HalftoneField({
     const host = hostRef.current!;
     const video = videoRef.current!;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const STILL_AT = 1.9; // a bright frame: the pink shirt on the checkered floor
+    const STILL_AT = 1.9; // a bright frame: the pink shirt on the checkered floor. halftone-still.webp is this frame.
     let disposed = false;
     let visible = false;
     let started = !window.matchMedia("(max-width: 640px)").matches;
@@ -68,6 +68,9 @@ export default function HalftoneField({
       gl = null;
       sync();
     };
+
+    // Phones already show this frame as a still, so the footage picks up from it.
+    if (!started) video.currentTime = STILL_AT;
 
     // Media can fail before React attaches handlers: check now, and listen on the last source.
     const lastSource = video.querySelector("source:last-of-type");
