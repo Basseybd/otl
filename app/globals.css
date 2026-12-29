@@ -139,18 +139,6 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; 
 /* Halftone field. Until the first frame draws, the window holds the halftone's ink color, so the
    mark reads as its outline on black, then the footage fades in. Paper here flashed a white logo. */
 .halftone { position: absolute; inset: 0; background: #0a0b0d; overflow: hidden; }
-/* Phones start the footage a moment later, on the frame shown here: the footage at 1.9s through the
-   same dot screen. The image is only the dots, so each theme prints it in the paper and ink the canvas draws. */
-@media (max-width: 640px) {
-  .halftone { background: #010101; }
-  .halftone::before {
-    content: ""; position: absolute; inset: 0; background: var(--still-paper, #d6dae0);
-    -webkit-mask: url("/media/halftone-still.webp") center / cover no-repeat;
-    mask: url("/media/halftone-still.webp") center / cover no-repeat;
-  }
-  /* Gone once the footage has faded in over it. */
-  .halftone:not([data-mode="init"])::before { visibility: hidden; transition: visibility 0s 700ms; }
-}
 .halftone canvas, .halftone video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity 700ms var(--ease-out-expo); }
 .halftone video { object-fit: cover; opacity: 0; }
 .halftone canvas { opacity: 0; }
